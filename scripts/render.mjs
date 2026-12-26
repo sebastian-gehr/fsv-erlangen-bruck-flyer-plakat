@@ -20,12 +20,35 @@ if (!datenPfad || 'help' in flags) {
 }
 
 const daten = JSON.parse(readFileSync(datenPfad, 'utf8'));
-// Sponsorenlogo (Pfad relativ zur Daten-Datei) als data-URI einbetten
-if (daten.sponsor?.logo && !daten.sponsor.logo.startsWith('data:')) {
-  const pfad = resolve(dirname(resolve(datenPfad)), daten.sponsor.logo);
-  const mime = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', webp: 'image/webp' }[pfad.split('.').pop().toLowerCase()];
-  if (existsSync(pfad) && mime) daten.sponsor.logo = `data:${mime};base64,` + readFileSync(pfad).toString('base64');
-  else console.error('WARNUNG: Sponsorenlogo nicht gefunden oder unbekanntes Format: ' + pfad);
+let warnungen = 0;
+// Bilddateien (Pfad relativ zur Daten-Datei) als data-URI einbetten
+const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', webp: 'image/webp' };
+function einbetten(datei, was) {
+  if (!datei || datei.startsWith('data:')) return datei;
+  const pfad = resolve(dirname(resolve(datenPfad)), datei);
+  const mime = MIME[pfad.split('.').pop().toLowerCase()];
+  if (existsSync(pfad) && mime) return `data:${mime};base64,` + readFileSync(pfad).toString('base64');
+  warnungen++; console.error(`WARNUNG: ${was} nicht gefunden oder unbekanntes Format: ${pfad}`);
+  return null;
+}
+if (daten.sponsor?.logo) daten.sponsor.logo = einbetten(daten.sponsor.logo, 'Sponsorenlogo') || daten.sponsor.logo;
+if (typeof daten.foto === 'string') daten.foto = { datei: daten.foto };
+if (daten.foto?.datei) daten.foto.datei = einbetten(daten.foto.datei, 'Foto');
+
+// QR-Code für A4/A5: Ziel ist "qr" (Text), sonst kontakt.web, sonst web; "qr": false schaltet ihn ab
+const qrZiel = daten.qr === false ? null
+  : (typeof daten.qr === 'string' ? daten.qr : (daten.kontakt?.web || daten.web || 'fsverlangenbruck.de'));
+if (qrZiel) {
+  const url = /^(https?:|mailto:|tel:)/.test(qrZiel) ? qrZiel : 'https://' + qrZiel.replace(/^\/+/, '');
+  try {
+    const QRCode = require('qrcode');
+    const svg = await QRCode.toString(url, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#0B2233', light: '#FFFFFF' } });
+    daten._qr = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+    daten._qr_ziel = url;
+  } catch {
+    warnungen++;
+    console.error('WARNUNG: Paket „qrcode“ fehlt (npm i qrcode) – Plakat ohne QR-Code.');
+  }
 }
 const stil = flags.stil || daten.stil || 'website';
 const formate = (flags.formate || formatePos || (daten.formate || ['a4', 'a5', 'quadrat']).join(',')).split(',');
@@ -46,7 +69,6 @@ try { ({ chromium } = require('playwright')); }
 catch { console.error('Playwright fehlt: nur HTML wird erzeugt (im Browser öffnen → Drucken → Als PDF speichern, Ränder: keine, Hintergrundgrafiken an).'); }
 
 const browser = chromium ? await chromium.launch() : null;
-let warnungen = 0;
 for (const f of formate) {
   const s = SEITE[f]; if (!s) { console.error('Unbekanntes Format: ' + f); continue; }
   const layout = f === 'quadrat' ? 'quadrat' : 'a4';

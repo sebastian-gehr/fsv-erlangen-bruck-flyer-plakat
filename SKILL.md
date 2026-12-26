@@ -34,13 +34,15 @@ Abgeleitet aus Website, Vereinszeitung und bisherigen Plakaten (z. B. Brucker Ca
 - Kräftig und kompakt: Barlow Condensed (Titel, Datum, Bänder) und Barlow (Text). Titel groß, gern in Großbuchstaben; höchstens zwei Schriften.
 
 **Gestaltungselemente**
-- Schräg abgeschnittene Bänder (Vereinszeitung) oder Bänder mit rauer Pinselkante (Plakate) in Navy, Blau oder Hellblau hinter Überschriften und Kernaussagen.
+- Schräg abgeschnittene Bänder (Vereinszeitung) oder Bänder mit rauer Pinselkante (Plakate) in Navy, Blau oder Hellblau hinter Überschriften und Kernaussagen. In Weg A schaltet `"pinsel": true` das Pinselband ein (Eyebrow bzw. Laufband).
 - Datum groß, mit Kalender-Symbol; Uhrzeit und Ort direkt darunter.
 - Informationen als kurze Punkte mit einfachen Linien-Symbolen (weiß auf dunklem, blau auf hellem Grund), in einer Reihe oder Liste – nie als Fließtext.
-- Kontakt und Web unten, gern als schmale Navy-Pillen (`tennis@fsverlangenbruck.de`, `fsverlangenbruck.de/…`); für Social Media Hashtags wie `#FSVErlangenBruck`.
+- Kontakt und Web unten, gern als schmale Navy-Pillen (`tennis@fsverlangenbruck.de`, `fsverlangenbruck.de/…`). Auf Druckplakaten (A4/A5) ein QR-Code zur Web-Adresse; Hashtags wie `#FSVErlangenBruck` nur für Social Media.
+- Fotos nur vom Nutzer (Anlage, Vereinsheim, Mannschaft – Personen nur mit deren Einverständnis), mit Navy-Verlauf, damit weißer Text lesbar bleibt.
 - Klare Reihenfolge: Wappen/Verein → Titel → Datum, Zeit, Ort → 3–8 Punkte → Kontakt/Web.
 
 **Inhalt**
+- **Jede Information genau einmal.** Untertitel wiederholt nicht den Titel, Programm-Zusatz nicht einen Programmpunkt, Laufband nicht die Programmpunkte, Web-Adresse nicht doppelt. Lieber einen Punkt weglassen als doppeln.
 - Nichts erfinden: keine Preise, Namen, Uhrzeiten, Gegner, Teilnehmerzahlen oder Programmpunkte, die nicht genannt wurden.
 - Personen nie farbig hervorheben.
 - Fremde Logos (Sponsoren, Gastvereine) nur als Originaldatei vom Nutzer, nie von einer KI nachzeichnen lassen.
@@ -58,12 +60,14 @@ Der Skill gibt **keine** Motive, Farben oder Symbole je Anlass vor. Die ausführ
 ## Weg A – Vorlage rendern
 
 1. **Eckdaten klären.** Stil: ohne Wunsch immer `website` (siehe „Stile“). Pflicht: Titel, Datum, Uhrzeit, Ort (fehlen Uhrzeit oder Ort, nachfragen; steht beides noch nicht fest, auf Wunsch ohne sie rendern, die Vorlage lässt die Zeilen dann weg). Optional: Zeile über dem Titel (`eyebrow`, z. B. „Tennisabteilung“), Programmpunkte, ein Hinweis (z. B. „Eintritt frei“, „Anmeldung bis …“), ein Sponsor mit Logo. Fehlt eine Pflichtangabe, kurz nachfragen.
-2. **Daten-JSON schreiben** (Schema unten; ohne Termin das Layout „Aufruf“). Texte kurz halten: Titel 1–2 Wörter (lange Wörter mit Bindestrich auf zwei Zeilen trennen, z. B. `["Vereinsmeister-", "schaften"]`), Programmpunkte höchstens 4 Wörter.
+2. **Daten-JSON schreiben** (Schema unten; ohne Termin das Layout „Aufruf“). Texte kurz halten: Titel 1–2 Wörter (lange Wörter mit Bindestrich auf zwei Zeilen trennen, z. B. `["Vereinsmeister-", "schaften"]`), Programmpunkte höchstens 4 Wörter, Aufruf-Punkte höchstens 12 Wörter. Vor dem Rendern auf Dopplungen prüfen (siehe „Jede Information genau einmal“). Bei Turnieren, Aufrufen und Festen mit Plakatcharakter `"pinsel": true` setzen; liefert der Nutzer ein passendes Foto, `foto` setzen.
 3. **Dateien des Skills nutzen, nicht nachbauen:** `vorlage/flyer.html` (Layout, Farben, Symbole), `assets/fsv-wappen.svg` (Wappen), `scripts/render.mjs` (Rendern). Nichts davon ändern.
 4. **Rendern:** `node <skill-ordner>/scripts/render.mjs daten.json ausgabe` – optional `--stil=vereinszeitung|typo` und `--formate=a4,a5,quadrat` (Standard: Stil aus `stil` im JSON bzw. `website`, alle drei Formate). Ergebnis: `<dateiname>[-stil]-a4.pdf/.png`, `-a5.pdf/.png`, `-quadrat.png`.
-   - Fehlt Playwright: `npm i playwright && npx playwright install chromium` versuchen. Geht das nicht (kein Netz), liefert das Skript nur die HTML-Dateien; diese als Ergebnis geben mit dem Hinweis „im Browser öffnen → Drucken → Als PDF speichern, Ränder: keine, Hintergrundgrafiken an“.
-   - Warnungen des Skripts (Exit-Code 2) beachten: Titel zu lang, Programm zu lang, unbekanntes Symbol, Schrift nicht geladen. Texte kürzen und neu rendern.
-5. **Prüfen:** die PNGs ansehen (Datum, Wochentag, Uhrzeit, Ort, Schreibweise „FSV Erlangen-Bruck“). Dann alle Dateien als Entwurf zur Freigabe übergeben.
+   - Fehlt Playwright oder das Paket `qrcode`: `npm i` im Skill-Ordner bzw. `npm i playwright qrcode && npx playwright install chromium` versuchen. Geht `qrcode` nicht zu installieren, entstehen die Plakate ohne QR-Code (im Ergebnis erwähnen).
+   - Fehlt Playwright ganz (kein Netz), liefert das Skript nur die HTML-Dateien; diese als Ergebnis geben mit dem Hinweis „im Browser öffnen → Drucken → Als PDF speichern, Ränder: keine, Hintergrundgrafiken an“.
+   - **Selbstprüfung:** Die Vorlage prüft jedes Format und meldet Probleme als Warnung (Exit-Code 2): Text abgeschnitten, Text überschneidet Karte/Kachel/Wappen/Fußleiste, große Leerfläche (> 15 % der Höhe), Schrift zu klein (Druck unter 9 pt, Quadrat unter 18 px), Titel/Programm zu lang, Laufband gekürzt, unbekanntes Symbol, Schrift oder Foto nicht geladen. **Nicht mit Warnungen übergeben:** Texte kürzen, Punkte weglassen oder ergänzen und neu rendern, bis das Skript ohne Warnung endet. Lässt sich eine Warnung nicht beheben, sie im Ergebnis nennen.
+   - Freie Fläche nutzt die Vorlage selbst: Programmpunkte werden größer (ohne zusätzliche Zeilenumbrüche), bei ungerader Anzahl geht die letzte Kachel über beide Spalten.
+5. **Prüfen:** die PNGs ansehen und abhaken: nichts abgeschnitten oder überlappend, nichts doppelt, keine großen Leerflächen, Datum + Wochentag + Uhrzeit + Ort stimmen, Schreibweise „FSV Erlangen-Bruck“, QR-Code zeigt auf die richtige Adresse (steht im Skript-Aufruf nicht, also Feld `qr`/`web` prüfen). Dann alle Dateien als Entwurf zur Freigabe übergeben.
 
 ### Stile (`stil`)
 
@@ -105,6 +109,9 @@ Zusätzlich als Deko geeignet: `stern`, `konfetti`, `sonne`, `ball`, `tennis`, `
   "deko": null,
   "akzent": null,
   "sponsor": null,
+  "pinsel": false,
+  "foto": null,
+  "qr": null,
   "einladung": "lädt ein",
   "web": "fsverlangenbruck.de"
 }
@@ -116,7 +123,10 @@ Zusätzlich als Deko geeignet: `stern`, `konfetti`, `sonne`, `ball`, `tennis`, `
 - `deko` / `akzent`: nur setzen, wenn eine Stimmung gewünscht ist (siehe „Anlass und Stimmung“). `deko` erscheint als Symbole im Kopf (`website`), neben dem Motto (`vereinszeitung`) bzw. oben rechts und im Laufband (`typo`).
 - `sponsor` (optional): `{ "name": "Cantine", "text": "Unser Premium-Jugendsponsor", "logo": "cantine.jpg" }` – `logo` ist der Pfad zur Logodatei (PNG, JPG, SVG, WebP), relativ zur Daten-Datei; nur die Originaldatei des Sponsors verwenden. Erscheint als weiße Karte oben rechts (`website`, `typo`) bzw. als Zeile über dem Fußband (`vereinszeitung`). Bei `website` entfallen Deko-Symbole, die die Karte berühren.
 - Mehrtägig (`datum_bis`): Das Kalenderblatt zeigt z. B. „12–13“ und „Sa – So“.
-- `laufband` (nur Stil `typo`): kurze Stichworte, z. B. `["Grill", "Kuchen", "Musik"]`; ohne Angabe die Programmpunkte.
+- `laufband` (nur Stil `typo`): kurze Stichworte, z. B. `["NLZ-Turnier", "U11", "Jahrgang 2016"]`; ohne Angabe die Teile der `eyebrow` (getrennt an „·“), ohne Eyebrow die Programmpunkte. Es erscheinen nur ganze Stichworte; passt nicht alles, entfallen die letzten (Warnung). Zeigt das Laufband die Eyebrow, steht sie nicht noch einmal im weißen Feld. Keine Programmpunkte ins Laufband, die unten schon stehen.
+- `pinsel` (optional, `true`): Eyebrow als hellblaues Band mit rauer Pinselkante (`website`, Aufruf), Laufband mit Pinselkante (`typo`).
+- `foto` (optional): `{ "datei": "anlage.jpg", "position": "center 30%", "ki": false }` oder nur der Dateiname – Foto im Navy-Kopf (`website`, Aufruf), Pfad relativ zur Daten-Datei. Nur Fotos vom Nutzer, keine fremden Bilder aus dem Netz. `"ki": true` druckt den KI-Hinweis (Fußleiste bzw. unter dem Inhalt).
+- `qr` (optional): Der QR-Code auf A4/A5 führt standardmäßig zu `kontakt.web` bzw. `web` (ohne `https://` angeben genügt). Eigenes Ziel als Text (`"https://…"`, `"mailto:…"`), `false` schaltet ihn ab. Platz: in der Terminkarte (`website`), unten rechts (`typo`), neben dem Sponsor (`vereinszeitung`, entfällt ohne Platz), im Kopf (Aufruf). Im Quadrat nie.
 - A4/A5: höchstens 8 Programmpunkte. Quadrat: höchstens 6 (`programm_quadrat`, sonst die ersten 6 aus `programm`); `hinweis` erscheint nur auf A4/A5.
 - A5 ist das A4-Layout verkleinert (Handzettel); A4 für Aushänge; Quadrat (1080 × 1080) für Instagram, Facebook und WhatsApp-Status.
 
@@ -148,6 +158,8 @@ Für Plakate ohne Veranstaltungstermin, z. B. „Mannschaft sucht Verstärkung�
 ```
 
 - `abteilung` steht groß neben dem Wappen (ohne Angabe „FSV Erlangen-Bruck e.V.“).
+- `untertitel` ergänzt den Titel, statt ihn zu wiederholen (also nicht „… sucht Verstärkung!“ unter „Verstärkung gesucht!“).
+- `hashtags` erscheinen nur im Quadrat; auf A4/A5 steht stattdessen der QR-Code im Kopf. Die Web-Adresse der Fußleiste entfällt, wenn sie schon als Kontakt-Pille dasteht.
 - `punkte`: höchstens 6, je höchstens 2 Zeilen; `fett` (optional) wird vorangestellt. Für das Quadrat bei Bedarf kürzere `punkte_quadrat`.
 - `deko` erscheint groß rechts im Kopf (entfällt, wenn ein `sponsor` gesetzt ist).
 - `ki_hinweis: true` druckt „Hinweis: KI-generiert, Bild dient nur zur Veranschaulichung.“ (nur nötig, wenn KI-Bilder eingebaut werden).
@@ -168,5 +180,5 @@ Für Werkzeuge mit Bilderzeugung (z. B. ChatGPT), wenn ein Plakat mit Bildwelt g
 - `vorlage/flyer.html` – die feste Vorlage (Daten, Format und Wappen setzt das Skript ein)
 - `assets/fsv-wappen.svg` – Wappen als Vektorgrafik (Blau `#006EB7`, Schwarz, Weiß)
 - `assets/bruck-kirche.jpg` – Brucker Kirche (Stil `vereinszeitung`)
-- `scripts/render.mjs` – erzeugt HTML, PDF (A4, A5) und PNG (alle Formate) mit Playwright/Chromium
+- `scripts/render.mjs` – erzeugt HTML, PDF (A4, A5) und PNG (alle Formate) mit Playwright/Chromium, bettet Logos/Fotos ein und erzeugt den QR-Code (Paket `qrcode`)
 - `beispiele/weihnachtsfeier-2026.json` – Beispieldaten (Weihnachtsfeier 19.12.2026, ohne Deko)

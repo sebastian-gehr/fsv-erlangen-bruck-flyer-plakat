@@ -189,7 +189,7 @@ body{font-family:'Barlow',Arial,sans-serif;color:var(--text);-webkit-print-color
 .ty-gross{font-family:'Barlow Condensed',sans-serif;font-weight:800;line-height:.8}
 .ty-neben{display:flex;flex-direction:column}
 .ty-neben .c{font-family:'Barlow Condensed',sans-serif;font-weight:700;line-height:1}
-.ty-neben .j{font-weight:600}
+.ty-neben .j{font-family:'Barlow Condensed',sans-serif;font-weight:700;line-height:1}
 .ty-band{background:var(--navy);transform:rotate(-3deg);display:flex;align-items:center;white-space:nowrap;overflow:hidden;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;flex:none}
 .ty-band svg{flex:none;color:var(--akzent)}
 .ty-unten{flex:1;background:#fff;color:var(--text);display:flex;flex-direction:column}
@@ -212,7 +212,7 @@ body{font-family:'Barlow',Arial,sans-serif;color:var(--text);-webkit-print-color
 .ty.f-a4 .ty-gross{font-size:196px}
 .ty.f-a4 .ty-neben{gap:6px;padding-bottom:6px}
 .ty.f-a4 .ty-neben .c{font-size:44px}
-.ty.f-a4 .ty-neben .j{font-size:20px}
+.ty.f-a4 .ty-neben .j{font-size:40px}
 .ty.f-a4 .ty-band{margin:44px -40px 0;height:72px;gap:22px;padding-left:80px;font-size:32px}
 .ty.f-a4 .ty-band svg{width:22px;height:22px}
 .ty.f-a4 .ty-unten{margin-top:36px;padding:34px 56px 30px;gap:14px}
@@ -234,7 +234,7 @@ body{font-family:'Barlow',Arial,sans-serif;color:var(--text);-webkit-print-color
 .ty.f-quadrat .ty-gross{font-size:168px}
 .ty.f-quadrat .ty-neben{gap:6px;padding-bottom:4px}
 .ty.f-quadrat .ty-neben .c{font-size:44px}
-.ty.f-quadrat .ty-neben .j{font-size:22px}
+.ty.f-quadrat .ty-neben .j{font-size:40px}
 .ty.f-quadrat .ty-band{margin:38px -40px 0;height:70px;gap:22px;padding-left:90px;font-size:32px}
 .ty.f-quadrat .ty-band svg{width:22px;height:22px}
 .ty.f-quadrat .ty-unten{margin-top:30px;padding:30px 64px 26px;gap:12px}
@@ -340,6 +340,68 @@ body{font-family:'Barlow',Arial,sans-serif;color:var(--text);-webkit-print-color
 .au.f-quadrat .au-tags{gap:4px 24px;font-size:25px;margin-top:auto}
 .au.f-quadrat .au-ki{font-size:15px}
 .au.f-quadrat .fuss{display:none}
+
+/* ---------- Ungerade Anzahl: letzte Kachel über beide Spalten ---------- */
+.raster > :last-child:nth-child(odd),
+.vz-raster > :last-child:nth-child(odd),
+.ty-raster > :last-child:nth-child(odd){grid-column:1 / -1}
+
+/* ---------- Pinselband (optional, "pinsel": true) – raue Kante wie auf den Vereinsplakaten ---------- */
+.pinsel{-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.eyebrow.pinsel,.au-eyebrow.pinsel{align-self:flex-start;background:var(--eyebrow);color:var(--navy);width:max-content}
+.f-a4 .eyebrow.pinsel{padding:9px 24px 8px 18px;margin-left:-12px}
+.f-quadrat .eyebrow.pinsel{padding:10px 26px 9px 20px;margin-left:-14px}
+.au.f-a4 .au-eyebrow.pinsel{padding:9px 24px 8px 18px;margin-left:-12px}
+.au.f-quadrat .au-eyebrow.pinsel{padding:10px 26px 9px 20px;margin-left:-14px}
+
+/* ---------- Foto im Kopf (optional, "foto") ---------- */
+.mit-foto{background-size:cover;background-repeat:no-repeat}
+
+/* ---------- QR-Code (nur A4/A5) ---------- */
+.qr{display:flex;align-items:center;flex:none}
+.qr img{display:block;background:#fff;border-radius:6px}
+.qr .qr-text{display:flex;flex-direction:column;font-weight:600;color:var(--text-2);line-height:1.2}
+.qr .qr-text b{font-family:'Barlow Condensed',sans-serif;font-weight:700;color:var(--navy)}
+.f-a4 .qr{gap:14px}
+.f-a4 .qr img{width:104px;height:104px;padding:6px;box-shadow:0 0 0 1px #DCE5EC}
+.f-a4 .qr .qr-text{font-size:17px}
+.f-a4 .qr .qr-text b{font-size:24px}
+.termin{flex:1}
+.karte .qr{flex-direction:column;gap:4px;margin-left:auto}
+.karte .qr .qr-text b{font-size:20px !important}
+.f-a4 .karte .qr img{width:100px;height:100px}
+.vz-unten .sponsor{flex-direction:column !important;align-items:flex-start;gap:6px !important}
+.vz-unten{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;flex:none}
+.vz.f-a4 .vz-unten{padding:0 56px 22px}
+.vz.f-quadrat .vz-unten{padding:0 64px 18px}
+.vz-unten .sponsor{padding:0 !important}
+.vz-unten .qr{margin-left:auto}
+.au-kontaktzeile{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.au-kontaktzeile .au-kontakt{flex:1}
+.au.f-a4 .au-kontaktzeile{margin-top:auto}
+.qr-kopf{position:absolute;flex-direction:column;gap:6px}
+.qr-kopf .qr-text b{color:#fff !important}
+.au.f-a4 .qr-kopf{right:56px;bottom:36px}
+.au.f-a4 .qr-kopf img{box-shadow:none}
+.au.f-a4 .au-kopf.mit-qr .au-unter{max-width:520px}
+.ty-fusszeile .qr .qr-text b{color:var(--navy)}
+.ty-fusszeile{align-items:flex-end}
+.ty-zusatz{display:flex;align-items:center;font-weight:700;color:var(--navy);line-height:1.2}
+.ty-zusatz svg{flex:none;color:var(--blau)}
+.ty.f-a4 .ty-zusatz{font-size:22px;gap:12px}
+.ty.f-a4 .ty-zusatz svg{width:28px;height:28px}
+.ty.f-quadrat .ty-zusatz{font-size:26px;gap:12px}
+.ty.f-quadrat .ty-zusatz svg{width:30px;height:30px}
+.ty-band.eingepasst{justify-content:center;padding-left:0 !important}
+
+/* ---------- Mindestgrößen für den Druck (A5 = 70 %: mindestens 9 pt) ---------- */
+.f-a4 .sponsor{font-size:17px;width:290px !important}
+.ty.f-a4 .sponsor{font-size:17px;width:270px !important}
+.vz.f-a4 .vz-unten .sponsor{width:auto !important}
+.au.f-a4 .au-ki{font-size:17px}
+.au.f-a4 .fuss{font-size:17px}
+.f-quadrat .sponsor,.ty.f-quadrat .sponsor{font-size:18px;width:330px !important}
+.au.f-quadrat .au-ki{font-size:18px}
 </style>
 </head>
 <body>
@@ -422,13 +484,15 @@ function render(){
   const page = el('div', 'page f-'+fmt); root.appendChild(page);
   page.style.setProperty('--akzent', d.akzent || AKZENT_STANDARD);
 
-  page.appendChild(el('div','kopf'));
-  // Deko (nur wenn im JSON gesetzt): vier Symbole rechts im Kopf
+  const kopf = el('div','kopf'); page.appendChild(kopf);
+  fotoKopf(kopf, d);
+  // Deko (nur wenn im JSON gesetzt): ein Symbol an fester Stelle rechts im Kopf
   const dk0 = dekoSymbol(d);
-  const dekoPos = fmt==='quadrat'
-    ? [[110,70,40,1.6],[190,170,22,2],[90,280,58,1.2],[230,400,24,2]]
-    : [[90,64,34,1.6],[160,150,20,2],[56,236,52,1.2],[110,420,22,2]];
-  if (dk0) dekoPos.forEach(([r,t,s,w])=>{ const i=icon(dk0,{stroke:w}); i.setAttribute('class','deko'); Object.assign(i.style,{right:r+'px',top:t+'px',width:s+'px',height:s+'px'}); page.appendChild(i); });
+  if (dk0){
+    const [r,t,s] = fmt==='quadrat' ? [64,250,110] : [56,236,96];
+    const i = icon(dk0,{stroke:'1.4'}); i.setAttribute('class','deko');
+    Object.assign(i.style,{right:r+'px',top:t+'px',width:s+'px',height:s+'px'}); page.appendChild(i);
+  }
 
   const v = el('div','verein');
   const img = el('img'); img.src = LOGO; img.alt = 'Wappen FSV Erlangen-Bruck'; v.appendChild(img);
@@ -438,8 +502,9 @@ function render(){
   v.appendChild(vt); page.appendChild(v);
 
   const tb = el('div','titelblock');
-  if (d.eyebrow) tb.appendChild(el('div','eyebrow', d.eyebrow));
-  const h1 = el('h1','titel'); const zeilen = Array.isArray(d.titel) ? d.titel : [d.titel];
+  let eb = null;
+  if (d.eyebrow){ eb = el('div','eyebrow' + (d.pinsel ? ' pinsel' : ''), d.eyebrow); tb.appendChild(eb); }
+  const h1 = el('h1','titel'); const zeilen = titelZeilen(d);
   zeilen.forEach((z,i)=>{ if(i) h1.appendChild(document.createElement('br')); h1.appendChild(document.createTextNode(z)); });
   if (zeilen.length > 2 || Math.max(...zeilen.map(z=>z.length)) > 11) h1.classList.add('lang');
   tb.appendChild(h1); page.appendChild(tb);
@@ -460,17 +525,21 @@ function render(){
   k.appendChild(kal);
   const t = el('div','termin');
   let datumText = `${p.wt}, ${p.d}. ${MONATE[p.m-1]} ${p.y}`;
-  if (d.datum_bis){ const q=datumTeile(d.datum_bis); datumText = `${p.wt.slice(0,2)}, ${p.d}.${p.m===q.m?'':' '+MONATE[p.m-1]} – ${q.wt.slice(0,2)}, ${q.d}. ${MONATE[q.m-1]} ${q.y}`; }
+  // Zeitraum mit „bis“: der Halbgeviertstrich ist in Barlow Condensed kaum vom Bindestrich zu unterscheiden
+  if (d.datum_bis){ const q=datumTeile(d.datum_bis); datumText = `${p.wt.slice(0,2)}, ${p.d}.${p.m===q.m?'':' '+MONATE[p.m-1]} bis ${q.wt.slice(0,2)}, ${q.d}. ${MONATE[q.m-1]} ${q.y}`; }
   t.appendChild(el('div','datum', datumText));
   [['uhr',d.zeit],['ort',d.ort],['info',d.karte_zusatz]].forEach(([ic,txt])=>{ if(!txt) return; const z=el('div','zeile'); z.appendChild(icon(ic,{stroke:'2.2'})); z.appendChild(el('span',null,txt)); t.appendChild(z); });
-  k.appendChild(t); page.appendChild(k);
+  k.appendChild(t);
+  // QR-Code rechts in der Terminkarte (nur A4/A5)
+  const qr = qrBlock(d, 'Alle Infos', null); if (qr) k.appendChild(qr);
+  page.appendChild(k);
 
   const pr = el('div','programm');
   const kz = el('div','kopfzeile');
   kz.appendChild(el('h2',null, d.programm_titel || 'Programm'));
   if (d.programm_zusatz) kz.appendChild(el('span','zusatz', d.programm_zusatz));
   pr.appendChild(kz);
-  const liste = fmt==='quadrat' ? (d.programm_quadrat || d.programm.slice(0,6)) : d.programm;
+  const liste = programmListe(d, fmt, 6);
   const r = el('div','raster');
   liste.forEach(it=>{ const c=el('div','kachel'); c.appendChild(icon(programmIcon(it.icon))); c.appendChild(el('span',null,it.text)); r.appendChild(c); });
   pr.appendChild(r);
@@ -478,15 +547,35 @@ function render(){
   page.appendChild(pr);
 
   const f = el('div','fuss');
-  f.appendChild(el('span',null,'FSV Erlangen-Bruck e.V. · seit 1916'));
+  f.appendChild(el('span',null,'FSV Erlangen-Bruck e.V. · seit 1916' + (fotoKi(d) ? ' · Foto KI-generiert, dient nur zur Veranschaulichung' : '')));
   f.appendChild(el('span','web', d.web || 'fsverlangenbruck.de'));
   page.appendChild(f);
 
   const sb = sponsorBox(d); if (sb) page.appendChild(sb);
+  if (eb && d.pinsel) pinselAnwenden(eb, 7);
 
-  // Deko-Symbole ausblenden, wenn sie den Titel oder den Sponsor berühren
+  // Datum in der Terminkarte möglichst einzeilig
+  const dz = t.querySelector('.datum'); dz.style.whiteSpace = 'nowrap';
+  if (!einpassen(dz, t.clientWidth, 26)) dz.style.whiteSpace = '';
+  t.querySelectorAll('.zeile span').forEach(z=>{ z.style.whiteSpace = 'nowrap'; if (!einpassen(z, t.clientWidth - 40, 18)) z.style.whiteSpace = ''; });
+
+  // Titel inkl. Unterlängen (g, p, y …) darf die Terminkarte nicht berühren: Karte und Programm nach unten schieben
+  const sk = page.getBoundingClientRect().width / page.offsetWidth;
   const rg = document.createRange(); rg.selectNodeContents(h1);
-  const textRects = [...rg.getClientRects()];
+  const letzteZeile = h1.lastChild.textContent, rects = [...rg.getClientRects()];
+  const unterlaenge = /[gjpqyµ,;Q]/.test(letzteZeile) ? 0.03 : 0.17;
+  const titelUnten = Math.max(...rects.map(q=>q.bottom - q.height*unterlaenge));
+  const delta = (titelUnten + 18*sk - k.getBoundingClientRect().top) / sk;
+  if (delta > 0) [[k,'top'],[pr,'top'],[page.querySelector('.kopf'),'height']].forEach(([e,prop])=>{ e.style[prop] = (parseFloat(getComputedStyle(e)[prop]) + delta) + 'px'; });
+
+  // Freie Fläche nutzen: Programm-Kacheln vergrößern, Rest als Abstand über dem Programm
+  const frei = () => f.getBoundingClientRect().top - 32*sk - pr.getBoundingClientRect().bottom;
+  aufblasen(r, frei, 1.3);
+  const rest = frei();
+  if (rest > 0) pr.style.top = (parseFloat(getComputedStyle(pr).top) + Math.min(rest/sk*0.45, 56)) + 'px';
+
+  // Deko-Symbol ausblenden, wenn es den Titel oder den Sponsor berührt
+  const textRects = rects;
   if (sb){ const q = sb.getBoundingClientRect(); textRects.push({left:q.left-20, right:q.right+20, top:q.top-20, bottom:q.bottom+40}); }
   page.querySelectorAll('.deko').forEach(dk=>{
     const b = dk.getBoundingClientRect();
@@ -503,6 +592,115 @@ function sponsorBox(d){
   return b;
 }
 const WARNUNGEN = [];
+// ---------- Pinselband: raue, ausgefranste Kante als Maske (wie auf den Vereinsplakaten) ----------
+function pinselAnwenden(e, seed){
+  const w = e.offsetWidth, h = e.offsetHeight; if (!w || !h) return;
+  let x = (seed || 1) * 7919;
+  const zufall = () => { x = (x * 9301 + 49297) % 233280; return x / 233280; };
+  const rau = Math.max(3, h*0.1), kante = Math.max(8, h*0.32);
+  const pts = [];
+  for (let px = kante*0.5; px <= w - kante*0.5; px += 9) pts.push([px, zufall()*rau]);          // oben
+  for (let py = 0; py <= h; py += 3) pts.push([w - zufall()*kante, py]);                         // rechts ausgefranst
+  for (let px = w - kante*0.5; px >= kante*0.5; px -= 9) pts.push([px, h - zufall()*rau]);      // unten
+  for (let py = h; py >= 0; py -= 3) pts.push([zufall()*kante*0.5, py]);                         // links
+  const pfad = 'M' + pts.map(([a,b])=>a.toFixed(1)+' '+b.toFixed(1)).join('L') + 'Z';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${pfad}"/></svg>`;
+  const url = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+  e.style.webkitMaskImage = url; e.style.maskImage = url;
+}
+// ---------- Foto im Kopf (nur Fotos vom Nutzer; Navy-Verlauf hält den weißen Text lesbar) ----------
+function fotoKopf(e, d){
+  const f = d.foto; if (!f) return false;
+  const src = typeof f === 'string' ? f : f.datei;
+  if (!src || !src.startsWith('data:')){ WARNUNGEN.push('Foto nicht gefunden – ohne Foto gerendert'); return false; }
+  const pos = (typeof f === 'object' && f.position) || 'center';
+  e.classList.add('mit-foto');
+  e.style.backgroundImage = 'linear-gradient(90deg, rgba(11,58,91,.97) 0%, rgba(11,58,91,.9) 45%, rgba(11,58,91,.5) 100%),'
+    + 'linear-gradient(0deg, rgba(11,58,91,.95) 0%, rgba(11,58,91,0) 40%),' + `url("${src}")`;
+  e.style.backgroundPosition = `0 0, 0 0, ${pos}`;
+  e.style.backgroundSize = '100% 100%, 100% 100%, cover';
+  return true;
+}
+function fotoKi(d){ return !!(d.foto && typeof d.foto === 'object' && d.foto.ki); }
+// ---------- QR-Code (vom Skript erzeugt, nur A4/A5) ----------
+function qrBlock(d, titel, text){
+  if (!d._qr || FORMAT === 'quadrat') return null;
+  const q = el('div','qr'); const i = el('img'); i.src = d._qr; i.alt = 'QR-Code zu ' + (d._qr_ziel || ''); q.appendChild(i);
+  const t = el('div','qr-text'); t.appendChild(el('b',null,titel)); if (text) t.appendChild(el('span',null,text)); q.appendChild(t);
+  return q;
+}
+// Laufband: nur ganze Stichworte zeigen – Schrift verkleinern, notfalls hintere Stichworte weglassen
+function bandEinpassen(band, page){
+  const p = page.getBoundingClientRect(), rand = 36 * p.width / page.offsetWidth;
+  const passt = () => [...band.children].every(c => { const r = c.getBoundingClientRect(); return r.left >= p.left + rand - 1 && r.right <= p.right - rand + 1; });
+  band.classList.add('eingepasst');
+  let fs = parseFloat(getComputedStyle(band).fontSize);
+  while (!passt() && fs > 24){ fs -= 1; band.style.fontSize = fs + 'px'; }
+  let weg = 0;
+  while (!passt() && band.children.length > 1){ band.lastElementChild.remove(); if (band.lastElementChild && band.lastElementChild.tagName.toLowerCase() === 'svg') band.lastElementChild.remove(); weg++; }
+  if (weg) WARNUNGEN.push('Laufband zu lang: letzte Stichworte weggelassen (kürzere Stichworte wählen)');
+}
+// Element per zoom vergrößern, solange noch Platz ist (frei() in Bildschirm-Pixeln)
+function zeilenZahl(e){
+  let n = 0; const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let t;
+  while ((t = tw.nextNode())){ if (!t.textContent.trim()) continue; const r = document.createRange(); r.selectNodeContents(t);
+    const tops = new Set([...r.getClientRects()].map(q=>Math.round(q.top))); n += tops.size; }
+  return n;
+}
+function aufblasen(e, frei, max){
+  let z = 1; const zeilen = zeilenZahl(e);
+  while (z < max - 0.001 && frei() > 20){
+    z = +(z + 0.02).toFixed(2); e.style.zoom = z;
+    // zurück, wenn kein Platz mehr ist oder Texte dadurch zusätzlich umbrechen
+    if (frei() < 0 || zeilenZahl(e) > zeilen){ z = +(z - 0.02).toFixed(2); e.style.zoom = z; break; }
+  }
+  return z;
+}
+// ---------- Selbstprüfung für alle Stile: abgeschnitten, Überschneidung, Leerfläche, Mindestschrift ----------
+function textRects(page){
+  const out = []; const tw = document.createTreeWalker(page, NodeFilter.SHOW_TEXT); let n;
+  while ((n = tw.nextNode())){
+    if (!n.textContent.trim()) continue;
+    const r = document.createRange(); r.selectNodeContents(n);
+    // Schriftbox ohne den Raum für Akzente oben, Unterlängen bleiben drin
+    const unter = /[gjpqyµ,;Q]/.test(n.textContent) ? 0.03 : 0.17; // ohne Unterlängen endet die Schrift an der Grundlinie
+    [...r.getClientRects()].forEach(q=>{ if (q.width < 1 || q.height < 1) return; const h = q.height;
+      out.push({ node:n, owner:n.parentElement, left:q.left, right:q.right, top:q.top + h*0.18, bottom:q.bottom - h*unter }); });
+  }
+  return out;
+}
+function schneiden(a, b, m){ m = m || 2; return Math.min(a.right,b.right) - Math.max(a.left,b.left) > m && Math.min(a.bottom,b.bottom) - Math.max(a.top,b.top) > m; }
+function kurz(t){ t = t.trim().replace(/\s+/g,' '); return t.length > 32 ? t.slice(0,30) + '…' : t; }
+const FLAECHEN = { fuss:'die Fußleiste', karte:'die Terminkarte', sponsor:'die Sponsorenkarte', kachel:'eine Programm-Kachel', kal:'das Kalenderblatt',
+  'vz-wappen':'das Wappen', 'au-pille':'eine Kontakt-Pille', 'au-aufruf':'den Aufruf-Kasten', 'au-kreis':'ein Symbol', 'vz-kreis':'ein Symbol', 'vz-tab':'das Programm-Band' };
+function beschreibung(e){ for (const c of e.classList) if (FLAECHEN[c]) return FLAECHEN[c]; return e.closest('.qr') ? 'den QR-Code' : e.tagName === 'IMG' ? 'ein Bild (Wappen/Logo)' : e.className; }
+function effZoom(e, page){ let z = 1; for (let x = e; x && x !== page; x = x.parentElement){ const v = parseFloat(x.style.zoom); if (v) z *= v; } return z; }
+function pruefeAllgemein(){
+  const page = document.querySelector('.page'); if (!page) return;
+  const p = page.getBoundingClientRect(), skala = p.width / page.offsetWidth;
+  const texte = textRects(page);
+  // 1. Text ragt über den Seitenrand (abgeschnitten)
+  texte.forEach(t=>{ if (t.right > p.right+1 || t.left < p.left-1 || t.bottom > p.bottom+1 || t.top < p.top-1) WARNUNGEN.push('Text abgeschnitten: „'+kurz(t.node.textContent)+'“'); });
+  // 2. Text berührt eine Fläche oder ein Bild, zu dem er nicht gehört
+  const flaechen = [...page.querySelectorAll('.fuss,.karte,.sponsor,.kachel,.kal,.qr img,.verein img,.au-verein img,.ty-verein img,.vz-wappen,.au-pille,.au-aufruf,.au-kreis,.vz-kreis,.vz-tab')]
+    .filter(f=>f.getBoundingClientRect().height > 0);
+  texte.forEach(t=>flaechen.forEach(f=>{ if (f.contains(t.owner)) return; if (schneiden(t, f.getBoundingClientRect())) WARNUNGEN.push('Überschneidung: „'+kurz(t.node.textContent)+'“ berührt '+beschreibung(f)); }));
+  // 3. Größte senkrechte Leerfläche ohne Inhalt
+  const inhalt = texte.map(t=>[t.top, t.bottom]);
+  page.querySelectorAll('img:not(.vz-kirche),.kachel,.karte,.au-pille,.au-aufruf,.qr,.sponsor,.vz-kreis,.au-kreis,.deko,.deko-gross').forEach(e=>{ const r = e.getBoundingClientRect(); if (r.height) inhalt.push([r.top, r.bottom]); });
+  inhalt.sort((a,b)=>a[0]-b[0]);
+  let ende = p.top, luecke = 0;
+  inhalt.forEach(([a,b])=>{ if (a > ende) luecke = Math.max(luecke, a - ende); ende = Math.max(ende, b); });
+  luecke = Math.max(luecke, p.bottom - ende);
+  if (luecke / p.height > 0.15) WARNUNGEN.push('Große Leerfläche ('+Math.round(luecke / p.height * 100)+' % der Höhe) – Punkte ergänzen, Texte vergrößern oder Foto/QR-Code nutzen');
+  // 4. Mindestschrift: Druck (A4/A5) ≥ 9 pt, Quadrat ≥ 18 px
+  const druck = FORMAT !== 'quadrat';
+  texte.forEach(t=>{
+    const fs = parseFloat(getComputedStyle(t.owner).fontSize) * effZoom(t.owner, page) * skala;
+    if (druck && fs*0.75 < 8.95) WARNUNGEN.push('Schrift zu klein für den Druck ('+(fs*0.75).toFixed(1)+' pt): „'+kurz(t.node.textContent)+'“');
+    if (!druck && fs < 17.95) WARNUNGEN.push('Schrift zu klein ('+Math.round(fs)+' px): „'+kurz(t.node.textContent)+'“');
+  });
+}
 function titelZeilen(d){ return Array.isArray(d.titel) ? d.titel : [d.titel]; }
 function programmListe(d, fmt, max){ return fmt==='quadrat' ? (d.programm_quadrat || d.programm.slice(0,max)) : d.programm; }
 // Schrift verkleinern, bis das Element in seine Breite passt (höchstens bis min)
@@ -549,7 +747,9 @@ function renderVZ(root, d, fmt){
   programmListe(d, fmt, 6).forEach(it=>{ const c=el('div','vz-punkt'); const k=el('span','vz-kreis'); k.appendChild(icon(programmIcon(it.icon))); c.appendChild(k); c.appendChild(el('span',null,it.text)); r.appendChild(c); });
   if (d.hinweis) page.appendChild(el('div','vz-hinweis', d.hinweis));
   page.appendChild(el('div','vz-luecke'));
-  const sbv = sponsorBox(d); if (sbv) page.appendChild(sbv);
+  const sbv = sponsorBox(d), qrv = qrBlock(d, 'Alle Infos online', 'QR-Code scannen');
+  let unten = null;
+  if (sbv || qrv){ unten = el('div','vz-unten'); if (sbv) unten.appendChild(sbv); if (qrv) unten.appendChild(qrv); page.appendChild(unten); }
 
   const f = el('div','vz-fuss'); page.appendChild(f);
   const dz = dekoSymbol(d);
@@ -567,10 +767,19 @@ function renderVZ(root, d, fmt){
     zeilen.forEach((z,i)=>{ if(i) h1.appendChild(document.createElement('br')); h1.appendChild(document.createTextNode(z)); });
     if (!einpassen(h1, breite, 48)) WARNUNGEN.push('Titel zu lang');
   }
-  einpassen(gross, t.clientWidth, 56);
+  // Datum mit Sicherheitsabstand zum Wappen einpassen
+  einpassen(gross, t.clientWidth - 24, 56);
   einpassen(m.querySelector('span'), f.clientWidth*0.8, 24);
-  pruefeUeberlauf(page, d.hinweis ? page.querySelector('.vz-hinweis') : r, sbv || f);
-  if (sbv && page.querySelector('.vz-luecke').getBoundingClientRect().height < 8) WARNUNGEN.push('Kein Platz für den Sponsor (Programm kürzen)');
+  const luecke = page.querySelector('.vz-luecke');
+  // QR-Code ist ein Zusatz: ohne Platz entfällt er
+  if (qrv && luecke.getBoundingClientRect().height < 8){ qrv.remove(); if (!unten.children.length){ unten.remove(); unten = null; } }
+  pruefeUeberlauf(page, d.hinweis ? page.querySelector('.vz-hinweis') : r, unten || f);
+  if (unten && luecke.getBoundingClientRect().height < 8) WARNUNGEN.push('Kein Platz für Sponsor/QR-Code (Programm kürzen)');
+  // Freie Fläche nutzen: Programmpunkte vergrößern
+  aufblasen(r, () => luecke.getBoundingClientRect().height - 24, 1.3);
+  // verbleibende Lücke teilweise über das Programm verteilen
+  const restVZ = luecke.getBoundingClientRect().height / (page.getBoundingClientRect().width / page.offsetWidth);
+  if (restVZ > 60) r.style.marginTop = Math.min(restVZ * 0.45, 90) + 'px';
 }
 
 // ---------- Stil „typo“ ----------
@@ -595,19 +804,25 @@ function renderTypo(root, d, fmt){
   if (d.zeit) n.appendChild(el('span','c', d.zeit));
   n.appendChild(el('span','j', String(dk.jahr)));
 
-  const band = el('div','ty-band'); page.appendChild(band);
-  const worte = d.laufband || d.programm.map(p=>p.text);
-  const folge = [...worte, ...worte];
-  folge.forEach((w,i)=>{ if(i) band.appendChild(icon(dt || 'punkt')); band.appendChild(el('span',null,w)); });
+  const band = el('div','ty-band' + (d.pinsel ? ' pinsel' : '')); page.appendChild(band);
+  // Laufband: eigene Stichworte, sonst die Eyebrow („NLZ-Turnier · U11 …“), sonst die Programmpunkte
+  const ausEyebrow = !d.laufband && d.eyebrow;
+  const worte = d.laufband || (ausEyebrow ? d.eyebrow.split(/\s*[·|]\s*/).filter(Boolean) : d.programm.map(p=>p.text));
+  worte.forEach((w,i)=>{ if(i) band.appendChild(icon(dt || 'punkt')); band.appendChild(el('span',null,w)); });
 
   const u = el('div','ty-unten'); page.appendChild(u);
-  if (d.eyebrow) u.appendChild(el('div','ty-eyebrow', d.eyebrow));
+  // Eyebrow nicht doppelt: entfällt im weißen Feld, wenn das Laufband sie schon zeigt
+  const kl = x => x.toLowerCase();
+  const eyebrowDoppelt = d.eyebrow && (ausEyebrow || worte.some(w => kl(d.eyebrow).includes(kl(w))));
+  if (d.eyebrow && !eyebrowDoppelt) u.appendChild(el('div','ty-eyebrow', d.eyebrow));
   if (d.ort){ const o = el('div','ty-ort'); o.appendChild(icon('ort',{stroke:'2.2'})); o.appendChild(el('span',null,d.ort)); u.appendChild(o); }
+  if (d.karte_zusatz){ const o = el('div','ty-zusatz'); o.appendChild(icon('info',{stroke:'2.2'})); o.appendChild(el('span',null,d.karte_zusatz)); u.appendChild(o); }
   const r = el('div','ty-raster'); u.appendChild(r);
   programmListe(d, fmt, 6).forEach(it=>{ const c=el('div','ty-punkt'); c.appendChild(icon(programmIcon(it.icon))); c.appendChild(el('span',null,it.text)); r.appendChild(c); });
   const fz = el('div','ty-fusszeile'); u.appendChild(fz);
-  fz.appendChild(el('span',null, d.hinweis || (d.karte_zusatz || '')));
-  fz.appendChild(el('span','web', d.web || 'fsverlangenbruck.de'));
+  fz.appendChild(el('span',null, d.hinweis || 'FSV Erlangen-Bruck e.V. · seit 1916'));
+  const qrt = qrBlock(d, 'Alle Infos', d.web || 'fsverlangenbruck.de');
+  fz.appendChild(qrt || el('span','web', d.web || 'fsverlangenbruck.de'));
 
   const breite = page.clientWidth - 2*parseFloat(getComputedStyle(h1).marginLeft);
   if (!einpassen(h1, breite, 56)) WARNUNGEN.push('Titel zu lang');
@@ -619,6 +834,13 @@ function renderTypo(root, d, fmt){
   if (fz.getBoundingClientRect().bottom > page.getBoundingClientRect().bottom - 10) WARNUNGEN.push('Inhalt zu lang für die Seite (Programm oder Texte kürzen)');
   const rp = r.getBoundingClientRect(), fr = fz.getBoundingClientRect();
   if (rp.bottom > fr.top - 4) WARNUNGEN.push('Programm zu lang (Punkte kürzen oder weglassen)');
+  bandEinpassen(band, page);
+  if (d.pinsel) pinselAnwenden(band, 11);
+  // Freie Fläche im weißen Feld nutzen
+  aufblasen(r, () => fz.getBoundingClientRect().top - r.getBoundingClientRect().bottom - 28, 1.35);
+  const skT = page.getBoundingClientRect().width / page.offsetWidth;
+  const restT = (fz.getBoundingClientRect().top - r.getBoundingClientRect().bottom) / skT;
+  if (restT > 60) r.style.marginTop = Math.min(restT * 0.4, 80) + 'px';
 }
 
 // ---------- Layout „aufruf“ (ohne Termin) ----------
@@ -626,6 +848,7 @@ function renderAufruf(root, d, fmt){
   const page = el('div', `page au f-${fmt}`); root.appendChild(page);
   page.style.setProperty('--akzent', d.akzent || AKZENT_STANDARD);
   const kopf = el('div','au-kopf'); page.appendChild(kopf);
+  fotoKopf(kopf, d);
   const v = el('div','au-verein'); kopf.appendChild(v);
   const img = el('img'); img.src = LOGO; img.alt = 'Wappen FSV Erlangen-Bruck'; v.appendChild(img);
   if (d.abteilung){ v.appendChild(el('span','au-strich')); v.appendChild(el('span','au-abteilung', d.abteilung)); }
@@ -633,7 +856,8 @@ function renderAufruf(root, d, fmt){
   const sb = sponsorBox(d); if (sb) kopf.appendChild(sb);
   const dk = dekoSymbol(d);
   if (dk && !sb){ const i = icon(dk,{stroke:'1.4'}); i.classList.add('deko-gross'); kopf.appendChild(i); }
-  if (d.eyebrow) kopf.appendChild(el('div','au-eyebrow', d.eyebrow));
+  let eb = null;
+  if (d.eyebrow){ eb = el('div','au-eyebrow' + (d.pinsel ? ' pinsel' : ''), d.eyebrow); kopf.appendChild(eb); }
   const h1 = el('h1','au-titel'); kopf.appendChild(h1);
   titelZeilen(d).forEach((z,i)=>{ if(i) h1.appendChild(document.createElement('br')); h1.appendChild(document.createTextNode(z)); });
   if (d.untertitel) kopf.appendChild(el('div','au-unter', d.untertitel));
@@ -645,25 +869,40 @@ function renderAufruf(root, d, fmt){
     const t=el('span'); if (it.fett){ t.appendChild(el('b',null,it.fett)); t.appendChild(document.createTextNode(' ')); } t.appendChild(document.createTextNode(it.text)); r.appendChild(t); pl.appendChild(r); });
   if (d.aufruf){ const a=el('div','au-aufruf'); a.appendChild(icon('megafon',{stroke:'2'})); a.appendChild(el('span',null,d.aufruf)); inh.appendChild(a); }
   const ko = d.kontakt || {};
+  const qra = qrBlock(d, 'Mehr Infos', null);
+  if (qra){ qra.classList.add('qr-kopf'); kopf.appendChild(qra); kopf.classList.add('mit-qr'); }
   if (ko.email || ko.web){
-    const k = el('div','au-kontakt'); inh.appendChild(k);
-    k.appendChild(el('span','titel','Kontakt & Infos:'));
+    const zeile = el('div','au-kontaktzeile'); inh.appendChild(zeile);
+    const k = el('div','au-kontakt'); zeile.appendChild(k);
+    if (ko.email || ko.web) k.appendChild(el('span','titel','Kontakt & Infos:'));
     if (ko.email){ const p=el('span','au-pille'); p.appendChild(icon('mail')); p.appendChild(el('span',null,ko.email)); k.appendChild(p); }
     if (ko.web){ const p=el('span','au-pille'); p.appendChild(icon('web')); p.appendChild(el('span',null,ko.web)); k.appendChild(p); }
   }
+  // Hashtags nur im Social-Media-Quadrat; auf dem Druckplakat übernimmt der QR-Code
   let tags = null;
-  if (d.hashtags && d.hashtags.length){ tags = el('div','au-tags'); d.hashtags.forEach(h=>tags.appendChild(el('span',null,h))); inh.appendChild(tags); }
-  if (d.ki_hinweis) inh.appendChild(el('div','au-ki', d.ki_hinweis === true ? 'Hinweis: KI-generiert, Bild dient nur zur Veranschaulichung.' : d.ki_hinweis));
+  if (fmt === 'quadrat' && d.hashtags && d.hashtags.length){ tags = el('div','au-tags'); d.hashtags.forEach(h=>tags.appendChild(el('span',null,h))); inh.appendChild(tags); }
+  const kiText = d.ki_hinweis ? (d.ki_hinweis === true ? 'Hinweis: KI-generiert, Bild dient nur zur Veranschaulichung.' : d.ki_hinweis)
+    : fotoKi(d) ? 'Hinweis: Foto KI-generiert, dient nur zur Veranschaulichung.' : null;
+  if (kiText) inh.appendChild(el('div','au-ki', kiText));
 
+  // Fußzeile: Web-Adresse nur, wenn sie nicht schon in der Kontakt-Pille steht
   const f = el('div','fuss'); page.appendChild(f);
   f.appendChild(el('span',null,'FSV Erlangen-Bruck e.V. · seit 1916'));
-  f.appendChild(el('span','web', d.web || 'fsverlangenbruck.de'));
+  const webFuss = d.web || 'fsverlangenbruck.de';
+  f.appendChild(el('span','web', ko.web && ko.web.replace(/\/$/,'') === webFuss.replace(/\/$/,'') ? '' : webFuss));
+  if (eb && d.pinsel) pinselAnwenden(eb, 5);
 
   const breite = kopf.clientWidth - 2*parseFloat(getComputedStyle(kopf).paddingLeft) - (dk && !sb ? 130 : 0);
   if (!einpassen(h1, breite, 56)) WARNUNGEN.push('Titel zu lang');
   const letztes = inh.lastElementChild;
   const ib = inh.getBoundingClientRect(), skala = ib.height / inh.offsetHeight; // A5 ist per zoom verkleinert
   if (letztes && letztes.getBoundingClientRect().bottom > ib.bottom - parseFloat(getComputedStyle(inh).paddingBottom)*skala + 1) WARNUNGEN.push('Inhalt zu lang für die Seite (Punkte kürzen oder weglassen)');
+  // Freie Fläche nutzen: Punkte vergrößern, solange vor dem unten angehefteten Block Platz ist
+  const anker = fmt === 'quadrat' ? tags : inh.querySelector('.au-kontaktzeile');
+  if (anker && anker.previousElementSibling){
+    const gap = parseFloat(getComputedStyle(inh).rowGap) * skala;
+    aufblasen(pl, () => anker.getBoundingClientRect().top - anker.previousElementSibling.getBoundingClientRect().bottom - gap - 16*skala, 1.3);
+  }
 }
 
 async function start(){
@@ -676,7 +915,8 @@ async function start(){
   else if (stil === 'vereinszeitung') renderVZ(root, d, fmt);
   else if (stil === 'typo') renderTypo(root, d, fmt);
   else { if (stil !== 'website') WARNUNGEN.push('Unbekannter Stil „'+stil+'“, verwende „website“'); render(); pruefeWebsite(); }
-  window.FLYER_WARNUNGEN = WARNUNGEN;
+  pruefeAllgemein();
+  window.FLYER_WARNUNGEN = [...new Set(WARNUNGEN)];
 }
 function pruefeWebsite(){
   const p = document.querySelector('.page').getBoundingClientRect();
@@ -685,7 +925,6 @@ function pruefeWebsite(){
   const pr = document.querySelector('.programm').getBoundingClientRect();
   const fr = document.querySelector('.fuss').getBoundingClientRect();
   if (t.right > p.right + 1) WARNUNGEN.push('Titel zu lang');
-  if (t.bottom > k.top - 8) WARNUNGEN.push('Titel stößt an die Terminkarte (Titel kürzen)');
   if (k.bottom > pr.top) WARNUNGEN.push('Terminkarte überlappt das Programm');
   if (pr.bottom > fr.top - 12) WARNUNGEN.push('Programm zu lang (Punkte kürzen oder weglassen)');
 }

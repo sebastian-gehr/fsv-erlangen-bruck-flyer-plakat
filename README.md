@@ -14,6 +14,8 @@ Der Skill legt nur den Stil des Vereins fest, keine Themen: Soll ein Plakat weih
 | `vereinszeitung` | wie die Vereinszeitung: blaue Schrägbänder, Wappen vor der Brucker Kirche |
 | `typo` | Plakat ganz in Blau, Titel und Datum riesig, Laufband mit den Highlights |
 
+Dazu auf Wunsch: Pinselband mit rauer Kante (wie auf den bisherigen Vereinsplakaten), ein eigenes Foto im Kopf, ein Sponsorenlogo und – auf A4/A5 automatisch – ein QR-Code zur Website. Das Skript prüft jedes Plakat selbst (nichts abgeschnitten, nichts überlappend, keine großen Leerflächen, Schrift groß genug für den Druck) und meldet Probleme, bevor ein Entwurf herausgeht.
+
 ## Installation
 
 Welcher Weg passt, hängt davon ab, **wo** man mit der KI arbeitet:
@@ -113,7 +115,7 @@ node scripts/render.mjs meine-feier.json ausgabe --stil=vereinszeitung
 node scripts/render.mjs meine-feier.json ausgabe --stil=typo --formate=a4,quadrat
 ```
 
-Die Felder der Daten-Datei stehen in `SKILL.md` unter „Daten-Schema“. Die Schriften (Barlow) lädt die Vorlage von Google Fonts, dafür braucht der Rechner Internet.
+Die Felder der Daten-Datei stehen in `SKILL.md` unter „Daten-Schema“. Endet das Skript mit Warnungen (z. B. „Text abgeschnitten“, „Große Leerfläche“), Texte anpassen und neu rendern. Die Schriften (Barlow) lädt die Vorlage von Google Fonts, dafür braucht der Rechner Internet.
 
 ## Inhalt
 
@@ -122,7 +124,7 @@ Die Felder der Daten-Datei stehen in `SKILL.md` unter „Daten-Schema“. Die Sc
 | `SKILL.md` | Anleitung für die KI: FSV-Stil, Ablauf, Stile, Daten-Schema, Regeln für freie Bildplakate |
 | `vorlage/flyer.html` | feste Vorlage mit allen drei Stilen |
 | `assets/` | Wappen (SVG) und Brucker Kirche |
-| `scripts/render.mjs` | erzeugt PDF und PNG aus einer Daten-Datei |
+| `scripts/render.mjs` | erzeugt PDF und PNG aus einer Daten-Datei, mit QR-Code und Selbstprüfung |
 | `beispiele/` | Beispiel-Daten |
 
 ## Regeln
