@@ -57,7 +57,7 @@ Der Skill gibt **keine** Motive, Farben oder Symbole je Anlass vor. Die ausführ
 
 ## Weg A – Vorlage rendern
 
-1. **Eckdaten klären.** Stil: ohne Wunsch immer `website` (siehe „Stile“). Pflicht: Titel, Datum, Uhrzeit, Ort. Optional: Zeile über dem Titel (`eyebrow`, z. B. „Tennisabteilung“), Programmpunkte, ein Hinweis (z. B. „Eintritt frei“, „Anmeldung bis …“). Fehlt eine Pflichtangabe, kurz nachfragen.
+1. **Eckdaten klären.** Stil: ohne Wunsch immer `website` (siehe „Stile“). Pflicht: Titel, Datum, Uhrzeit, Ort (fehlen Uhrzeit oder Ort, nachfragen; steht beides noch nicht fest, auf Wunsch ohne sie rendern, die Vorlage lässt die Zeilen dann weg). Optional: Zeile über dem Titel (`eyebrow`, z. B. „Tennisabteilung“), Programmpunkte, ein Hinweis (z. B. „Eintritt frei“, „Anmeldung bis …“), ein Sponsor mit Logo. Fehlt eine Pflichtangabe, kurz nachfragen.
 2. **Daten-JSON schreiben** (Schema unten). Texte kurz halten: Titel 1–2 Wörter (lange Wörter mit Bindestrich auf zwei Zeilen trennen, z. B. `["Vereinsmeister-", "schaften"]`), Programmpunkte höchstens 4 Wörter.
 3. **Dateien des Skills nutzen, nicht nachbauen:** `vorlage/flyer.html` (Layout, Farben, Symbole), `assets/fsv-wappen.svg` (Wappen), `scripts/render.mjs` (Rendern). Nichts davon ändern.
 4. **Rendern:** `node <skill-ordner>/scripts/render.mjs daten.json ausgabe` – optional `--stil=vereinszeitung|typo` und `--formate=a4,a5,quadrat` (Standard: Stil aus `stil` im JSON bzw. `website`, alle drei Formate). Ergebnis: `<dateiname>[-stil]-a4.pdf/.png`, `-a5.pdf/.png`, `-quadrat.png`.
@@ -104,6 +104,7 @@ Zusätzlich als Deko geeignet: `stern`, `konfetti`, `sonne`, `ball`, `tennis`, `
   "laufband": null,
   "deko": null,
   "akzent": null,
+  "sponsor": null,
   "einladung": "lädt ein",
   "web": "fsverlangenbruck.de"
 }
@@ -113,6 +114,8 @@ Zusätzlich als Deko geeignet: `stern`, `konfetti`, `sonne`, `ball`, `tennis`, `
 - `zeit` mit Halbgeviertstrich und Leerzeichen: „16:00 – 22:00 Uhr“ oder „ab 10:00 Uhr“.
 - `karte_zusatz`: dritte Zeile in der Terminkarte (z. B. „Eintritt frei“).
 - `deko` / `akzent`: nur setzen, wenn eine Stimmung gewünscht ist (siehe „Anlass und Stimmung“). `deko` erscheint als Symbole im Kopf (`website`), neben dem Motto (`vereinszeitung`) bzw. oben rechts und im Laufband (`typo`).
+- `sponsor` (optional): `{ "name": "Cantine", "text": "Unser Premium-Jugendsponsor", "logo": "cantine.jpg" }` – `logo` ist der Pfad zur Logodatei (PNG, JPG, SVG, WebP), relativ zur Daten-Datei; nur die Originaldatei des Sponsors verwenden. Erscheint als weiße Karte oben rechts (`website`, `typo`) bzw. als Zeile über dem Fußband (`vereinszeitung`). Bei `website` entfallen Deko-Symbole, die die Karte berühren.
+- Mehrtägig (`datum_bis`): Das Kalenderblatt zeigt z. B. „12–13“ und „Sa – So“.
 - `laufband` (nur Stil `typo`): kurze Stichworte, z. B. `["Grill", "Kuchen", "Musik"]`; ohne Angabe die Programmpunkte.
 - A4/A5: höchstens 8 Programmpunkte. Quadrat: höchstens 6 (`programm_quadrat`, sonst die ersten 6 aus `programm`); `hinweis` erscheint nur auf A4/A5.
 - A5 ist das A4-Layout verkleinert (Handzettel); A4 für Aushänge; Quadrat (1080 × 1080) für Instagram, Facebook und WhatsApp-Status.

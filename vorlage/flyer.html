@@ -59,6 +59,7 @@ body{font-family:'Barlow',Arial,sans-serif;color:var(--text);-webkit-print-color
 .f-a4 .kal{width:132px;height:148px}
 .f-a4 .kal .monat{font-size:20px}
 .f-a4 .kal .tag{font-size:76px}
+.f-a4 .kal .tag.mehr{font-size:50px}
 .f-a4 .kal .wtag{font-size:17px}
 .f-a4 .termin{gap:12px}
 .f-a4 .termin .datum{font-size:38px}
@@ -88,6 +89,7 @@ body{font-family:'Barlow',Arial,sans-serif;color:var(--text);-webkit-print-color
 .f-quadrat .kal{width:140px;height:156px}
 .f-quadrat .kal .monat{font-size:22px}
 .f-quadrat .kal .tag{font-size:82px}
+.f-quadrat .kal .tag.mehr{font-size:54px}
 .f-quadrat .kal .wtag{font-size:18px}
 .f-quadrat .termin{gap:12px}
 .f-quadrat .termin .datum{font-size:44px}
@@ -243,6 +245,24 @@ body{font-family:'Barlow',Arial,sans-serif;color:var(--text);-webkit-print-color
 .ty.f-quadrat .ty-punkt{font-size:23px;gap:12px}
 .ty.f-quadrat .ty-punkt svg{width:28px;height:28px}
 .ty.f-quadrat .ty-fusszeile{font-size:20px}
+
+/* ---------- Sponsor (optional, alle Stile) ---------- */
+.sponsor{background:#fff;border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-2);font-weight:600;line-height:1.15;text-align:center}
+.sponsor img{display:block;max-width:100%;object-fit:contain}
+.f-a4 .sponsor{position:absolute;right:56px;top:40px;width:250px;padding:10px 14px;gap:6px;font-size:14px}
+.f-a4 .sponsor img{height:48px}
+.f-quadrat .sponsor{position:absolute;right:64px;top:48px;width:300px;padding:12px 16px;gap:6px;font-size:17px}
+.f-quadrat .sponsor img{height:56px}
+.vz .sponsor{position:relative;right:auto;top:auto;width:auto;flex-direction:row;flex:none;background:none}
+.vz.f-a4 .sponsor{padding:0 56px 22px;gap:20px;font-size:18px}
+.vz.f-a4 .sponsor img{height:56px;max-width:340px}
+.vz.f-quadrat .sponsor{padding:0 64px 18px;gap:20px;font-size:20px}
+.vz.f-quadrat .sponsor img{height:56px;max-width:360px}
+.ty .sponsor{position:static;flex:none}
+.ty.f-a4 .sponsor{width:230px;padding:9px 12px;gap:5px;font-size:13px}
+.ty.f-a4 .sponsor img{height:42px}
+.ty.f-quadrat .sponsor{width:280px;padding:10px 14px;gap:6px;font-size:16px}
+.ty.f-quadrat .sponsor img{height:52px}
 </style>
 </head>
 <body>
@@ -348,8 +368,15 @@ function render(){
   const k = el('div','karte');
   const kal = el('div','kal');
   kal.appendChild(el('span','monat', MON_KURZ[p.m-1]));
-  kal.appendChild(el('span','tag', String(p.d)));
-  kal.appendChild(el('span','wtag', p.wt));
+  if (d.datum_bis){
+    // mehrtägig: „12–13“ und „Sa – So“ im Kalenderblatt
+    const q = datumTeile(d.datum_bis);
+    kal.appendChild(el('span','tag mehr', p.m===q.m ? `${p.d}–${q.d}` : `${p.d}.–${q.d}.`));
+    kal.appendChild(el('span','wtag', `${p.wt.slice(0,2)} – ${q.wt.slice(0,2)}`));
+  } else {
+    kal.appendChild(el('span','tag', String(p.d)));
+    kal.appendChild(el('span','wtag', p.wt));
+  }
   k.appendChild(kal);
   const t = el('div','termin');
   let datumText = `${p.wt}, ${p.d}. ${MONATE[p.m-1]} ${p.y}`;
@@ -375,15 +402,26 @@ function render(){
   f.appendChild(el('span','web', d.web || 'fsverlangenbruck.de'));
   page.appendChild(f);
 
-  // Deko-Symbole ausblenden, wenn sie den Titel berühren
+  const sb = sponsorBox(d); if (sb) page.appendChild(sb);
+
+  // Deko-Symbole ausblenden, wenn sie den Titel oder den Sponsor berühren
   const rg = document.createRange(); rg.selectNodeContents(h1);
   const textRects = [...rg.getClientRects()];
+  if (sb){ const q = sb.getBoundingClientRect(); textRects.push({left:q.left-20, right:q.right+20, top:q.top-20, bottom:q.bottom+40}); }
   page.querySelectorAll('.deko').forEach(dk=>{
     const b = dk.getBoundingClientRect();
     if (textRects.some(t=> b.left < t.right+12 && b.right > t.left-12 && b.top < t.bottom+8 && b.bottom > t.top-8)) dk.style.display='none';
   });
 }
 // ---------- gemeinsame Helfer für alle Stile ----------
+function sponsorBox(d){
+  const sp = d.sponsor; if (!sp) return null;
+  const b = el('div','sponsor');
+  if (sp.text) b.appendChild(el('span',null,sp.text));
+  if (sp.logo && sp.logo.startsWith('data:')){ const i = el('img'); i.src = sp.logo; i.alt = sp.name || 'Sponsor'; b.appendChild(i); }
+  else { if (sp.logo) WARNUNGEN.push('Sponsorenlogo nicht gefunden – nur der Name wird gezeigt'); b.appendChild(el('strong',null, sp.name || '')); }
+  return b;
+}
 const WARNUNGEN = [];
 function titelZeilen(d){ return Array.isArray(d.titel) ? d.titel : [d.titel]; }
 function programmListe(d, fmt, max){ return fmt==='quadrat' ? (d.programm_quadrat || d.programm.slice(0,max)) : d.programm; }
@@ -431,6 +469,7 @@ function renderVZ(root, d, fmt){
   programmListe(d, fmt, 6).forEach(it=>{ const c=el('div','vz-punkt'); const k=el('span','vz-kreis'); k.appendChild(icon(programmIcon(it.icon))); c.appendChild(k); c.appendChild(el('span',null,it.text)); r.appendChild(c); });
   if (d.hinweis) page.appendChild(el('div','vz-hinweis', d.hinweis));
   page.appendChild(el('div','vz-luecke'));
+  const sbv = sponsorBox(d); if (sbv) page.appendChild(sbv);
 
   const f = el('div','vz-fuss'); page.appendChild(f);
   const dz = dekoSymbol(d);
@@ -450,7 +489,8 @@ function renderVZ(root, d, fmt){
   }
   einpassen(gross, t.clientWidth, 56);
   einpassen(m.querySelector('span'), f.clientWidth*0.8, 24);
-  pruefeUeberlauf(page, d.hinweis ? page.querySelector('.vz-hinweis') : r, f);
+  pruefeUeberlauf(page, d.hinweis ? page.querySelector('.vz-hinweis') : r, sbv || f);
+  if (sbv && page.querySelector('.vz-luecke').getBoundingClientRect().height < 8) WARNUNGEN.push('Kein Platz für den Sponsor (Programm kürzen)');
 }
 
 // ---------- Stil „typo“ ----------
@@ -460,7 +500,9 @@ function renderTypo(root, d, fmt){
   const top = el('div','ty-top'); page.appendChild(top);
   const v = el('div','ty-verein'); const img = el('img'); img.src = LOGO; img.alt = 'Wappen FSV Erlangen-Bruck'; v.appendChild(img); v.appendChild(el('span',null,'FSV Erlangen-Bruck e.V.')); top.appendChild(v);
   const dt = dekoSymbol(d);
-  if (dt) top.appendChild(icon(dt,{stroke:'1.5'}));
+  const sbt = sponsorBox(d);
+  if (sbt) top.appendChild(sbt);
+  else if (dt) top.appendChild(icon(dt,{stroke:'1.5'}));
 
   const h1 = el('h1','ty-titel'); page.appendChild(h1);
   titelZeilen(d).forEach((z,i)=>{ if(i) h1.appendChild(document.createElement('br')); h1.appendChild(document.createTextNode(z)); });

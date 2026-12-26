@@ -2,7 +2,7 @@
 //   node scripts/render.mjs <daten.json> [ausgabeordner] [--formate=a4,a5,quadrat] [--stil=website|vereinszeitung|typo]
 // Erzeugt je Format eine HTML-Datei, dazu PDF (A4, A5) und PNG (alle Formate).
 // Braucht Playwright mit Chromium; ohne Playwright entstehen nur die HTML-Dateien.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -20,6 +20,13 @@ if (!datenPfad || 'help' in flags) {
 }
 
 const daten = JSON.parse(readFileSync(datenPfad, 'utf8'));
+// Sponsorenlogo (Pfad relativ zur Daten-Datei) als data-URI einbetten
+if (daten.sponsor?.logo && !daten.sponsor.logo.startsWith('data:')) {
+  const pfad = resolve(dirname(resolve(datenPfad)), daten.sponsor.logo);
+  const mime = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', webp: 'image/webp' }[pfad.split('.').pop().toLowerCase()];
+  if (existsSync(pfad) && mime) daten.sponsor.logo = `data:${mime};base64,` + readFileSync(pfad).toString('base64');
+  else console.error('WARNUNG: Sponsorenlogo nicht gefunden oder unbekanntes Format: ' + pfad);
+}
 const stil = flags.stil || daten.stil || 'website';
 const formate = (flags.formate || formatePos || (daten.formate || ['a4', 'a5', 'quadrat']).join(',')).split(',');
 const vorlage = readFileSync(join(skill, 'vorlage', 'flyer.html'), 'utf8');
