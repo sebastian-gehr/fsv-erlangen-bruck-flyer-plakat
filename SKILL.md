@@ -58,7 +58,7 @@ Der Skill gibt **keine** Motive, Farben oder Symbole je Anlass vor. Die ausführ
 ## Weg A – Vorlage rendern
 
 1. **Eckdaten klären.** Stil: ohne Wunsch immer `website` (siehe „Stile“). Pflicht: Titel, Datum, Uhrzeit, Ort (fehlen Uhrzeit oder Ort, nachfragen; steht beides noch nicht fest, auf Wunsch ohne sie rendern, die Vorlage lässt die Zeilen dann weg). Optional: Zeile über dem Titel (`eyebrow`, z. B. „Tennisabteilung“), Programmpunkte, ein Hinweis (z. B. „Eintritt frei“, „Anmeldung bis …“), ein Sponsor mit Logo. Fehlt eine Pflichtangabe, kurz nachfragen.
-2. **Daten-JSON schreiben** (Schema unten). Texte kurz halten: Titel 1–2 Wörter (lange Wörter mit Bindestrich auf zwei Zeilen trennen, z. B. `["Vereinsmeister-", "schaften"]`), Programmpunkte höchstens 4 Wörter.
+2. **Daten-JSON schreiben** (Schema unten; ohne Termin das Layout „Aufruf“). Texte kurz halten: Titel 1–2 Wörter (lange Wörter mit Bindestrich auf zwei Zeilen trennen, z. B. `["Vereinsmeister-", "schaften"]`), Programmpunkte höchstens 4 Wörter.
 3. **Dateien des Skills nutzen, nicht nachbauen:** `vorlage/flyer.html` (Layout, Farben, Symbole), `assets/fsv-wappen.svg` (Wappen), `scripts/render.mjs` (Rendern). Nichts davon ändern.
 4. **Rendern:** `node <skill-ordner>/scripts/render.mjs daten.json ausgabe` – optional `--stil=vereinszeitung|typo` und `--formate=a4,a5,quadrat` (Standard: Stil aus `stil` im JSON bzw. `website`, alle drei Formate). Ergebnis: `<dateiname>[-stil]-a4.pdf/.png`, `-a5.pdf/.png`, `-quadrat.png`.
    - Fehlt Playwright: `npm i playwright && npx playwright install chromium` versuchen. Geht das nicht (kein Netz), liefert das Skript nur die HTML-Dateien; diese als Ergebnis geben mit dem Hinweis „im Browser öffnen → Drucken → Als PDF speichern, Ränder: keine, Hintergrundgrafiken an“.
@@ -75,7 +75,7 @@ Der Skill gibt **keine** Motive, Farben oder Symbole je Anlass vor. Die ausführ
 
 ### Symbole (`icon`, `deko`)
 
-Programm: `getraenke` (Tasse/Heißgetränk), `bier`, `grill`, `essen` (Besteck), `crepes`, `kuchen`, `blasmusik`, `musik`, `tanz`, `feuer`, `gespraech`, `kinder`, `gruppe` (Zuschauer, Mannschaft), `tombola`, `pokal`, `ball`, `tennis`, `maske`, `sonne`, `kalender`, `mail`, `info`.
+Programm und Punkte: `getraenke` (Tasse/Heißgetränk), `bier`, `grill`, `essen` (Besteck), `crepes`, `kuchen`, `blasmusik`, `musik`, `tanz`, `feuer`, `gespraech`, `kinder`, `gruppe` (Zuschauer, Mannschaft), `tombola`, `pokal`, `ball`, `tennis`, `maske`, `sonne`, `kalender`, `mail`, `web`, `platz` (Tennis-/Sportplatz), `megafon`, `info`.
 Zusätzlich als Deko geeignet: `stern`, `konfetti`, `sonne`, `ball`, `tennis`, `maske`, `feuer`. Ohne `icon` erscheint `info`.
 
 ### Daten-Schema
@@ -119,6 +119,38 @@ Zusätzlich als Deko geeignet: `stern`, `konfetti`, `sonne`, `ball`, `tennis`, `
 - `laufband` (nur Stil `typo`): kurze Stichworte, z. B. `["Grill", "Kuchen", "Musik"]`; ohne Angabe die Programmpunkte.
 - A4/A5: höchstens 8 Programmpunkte. Quadrat: höchstens 6 (`programm_quadrat`, sonst die ersten 6 aus `programm`); `hinweis` erscheint nur auf A4/A5.
 - A5 ist das A4-Layout verkleinert (Handzettel); A4 für Aushänge; Quadrat (1080 × 1080) für Instagram, Facebook und WhatsApp-Status.
+
+### Layout „Aufruf“ (ohne Termin)
+
+Für Plakate ohne Veranstaltungstermin, z. B. „Mannschaft sucht Verstärkung“, Mitgliedersuche, Trainer gesucht: `"art": "aufruf"` setzen. Dann gibt es kein Datum und kein Programm, sondern Abteilung, Titel, Untertitel, Punkte in ganzen Sätzen, Aufruf, Kontakt-Pillen und Hashtags. Nur im Stil `website`. Formate wie gehabt (A4, A5, Quadrat; im Quadrat entfällt der Untertitel).
+
+```json
+{
+  "dateiname": "tennis-herren30-2027",
+  "art": "aufruf",
+  "abteilung": "Tennis",
+  "eyebrow": "1. Herren 30 · Landesliga 2",
+  "titel": ["Verstärkung", "gesucht!"],
+  "untertitel": "Tennis beim FSV Erlangen-Bruck – die erste Herren-30-Mannschaft sucht Verstärkung!",
+  "punkte": [
+    { "icon": "kalender", "fett": "Sommer 2027:", "text": "Wieder in der Landesliga 2" },
+    { "icon": "platz", "text": "Wir spielen auf unserer brandneuen Anlage mit Rebound-Ace-Belägen." }
+  ],
+  "punkte_quadrat": null,
+  "aufruf": "Hast du Bock? Dann melde dich gerne und teile den Post!",
+  "kontakt": { "email": "tennis@fsverlangenbruck.de", "web": "fsverlangenbruck.de/abteilung/tennis" },
+  "hashtags": ["#FSVErlangenBruck", "#TennisErlangen"],
+  "deko": null,
+  "akzent": null,
+  "sponsor": null,
+  "web": "fsverlangenbruck.de/abteilung/tennis"
+}
+```
+
+- `abteilung` steht groß neben dem Wappen (ohne Angabe „FSV Erlangen-Bruck e.V.“).
+- `punkte`: höchstens 6, je höchstens 2 Zeilen; `fett` (optional) wird vorangestellt. Für das Quadrat bei Bedarf kürzere `punkte_quadrat`.
+- `deko` erscheint groß rechts im Kopf (entfällt, wenn ein `sponsor` gesetzt ist).
+- `ki_hinweis: true` druckt „Hinweis: KI-generiert, Bild dient nur zur Veranschaulichung.“ (nur nötig, wenn KI-Bilder eingebaut werden).
 
 ## Weg B – Freies Bildplakat
 
