@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "render": "node scripts/render.mjs",
-    "beispiel": "node scripts/render.mjs beispiele/weihnachtsfeier-2026.json ausgabe"
+    "beispiel": "node scripts/render.mjs beispiele/weihnachtsfeier-2026.json ausgabe && node scripts/render.mjs beispiele/cantine-cup-2027.json ausgabe && node scripts/render.mjs beispiele/tennis-herren30-2027.json ausgabe"
   },
   "dependencies": {
     "playwright": "1.63.0",

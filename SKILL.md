@@ -45,7 +45,7 @@ Abgeleitet aus Website, Vereinszeitung und bisherigen Plakaten (z. B. Brucker Ca
 - **Jede Information genau einmal.** Untertitel wiederholt nicht den Titel, Programm-Zusatz nicht einen Programmpunkt, Laufband nicht die Programmpunkte, Web-Adresse nicht doppelt. Lieber einen Punkt weglassen als doppeln.
 - Nichts erfinden: keine Preise, Namen, Uhrzeiten, Gegner, Teilnehmerzahlen oder Programmpunkte, die nicht genannt wurden.
 - Personen nie farbig hervorheben.
-- Fremde Logos (Sponsoren, Gastvereine) nur als Originaldatei vom Nutzer, nie von einer KI nachzeichnen lassen.
+- Fremde Logos (Sponsoren, Gastvereine) nur als Originaldatei vom Nutzer, nie von einer KI nachzeichnen lassen. Sponsorenlogos werden nicht im Skill abgelegt.
 
 ## Anlass und Stimmung
 
@@ -120,7 +120,7 @@ Zusätzlich als Deko geeignet: `stern`, `konfetti`, `sonne`, `ball`, `tennis`, `
 - `zeit` mit Halbgeviertstrich und Leerzeichen: „16:00 – 22:00 Uhr“ oder „ab 10:00 Uhr“.
 - `karte_zusatz`: dritte Zeile in der Terminkarte (z. B. „Eintritt frei“).
 - `deko` / `akzent`: nur setzen, wenn eine Stimmung gewünscht ist (siehe „Anlass und Stimmung“). `deko` erscheint als Symbole im Kopf (`website`), neben dem Motto (`vereinszeitung`) bzw. oben rechts und im Laufband (`typo`).
-- `sponsor` (optional): `{ "name": "Cantine", "text": "Unser Premium-Jugendsponsor", "logo": "cantine.jpg" }` – `logo` ist der Pfad zur Logodatei (PNG, JPG, SVG, WebP), relativ zur Daten-Datei; nur die Originaldatei des Sponsors verwenden. Erscheint als weiße Karte oben rechts (`website`, `typo`) bzw. als Zeile über dem Fußband (`vereinszeitung`). Bei `website` entfallen Deko-Symbole, die die Karte berühren.
+- `sponsor` (optional): `{ "name": "Musterfirma", "text": "Unser Premium-Jugendsponsor", "logo": "sponsor-logo.png" }` – `logo` ist der Pfad zur Logodatei (PNG, JPG, SVG, WebP), relativ zur Daten-Datei; nur die Originaldatei des Sponsors verwenden. Erscheint als weiße Karte oben rechts (`website`, `typo`) bzw. als Zeile über dem Fußband (`vereinszeitung`). Bei `website` entfallen Deko-Symbole, die die Karte berühren.
 - Mehrtägig (`datum_bis`): Das Kalenderblatt zeigt z. B. „12–13“ und „Sa – So“.
 - `laufband` (nur Stil `typo`): kurze Stichworte, z. B. `["NLZ-Turnier", "U11", "Jahrgang 2016"]`; ohne Angabe die Teile der `eyebrow` (getrennt an „·“), ohne Eyebrow die Programmpunkte. Es erscheinen nur ganze Stichworte; passt nicht alles, entfallen die letzten (Warnung). Zeigt das Laufband die Eyebrow, steht sie nicht noch einmal im weißen Feld. Keine Programmpunkte ins Laufband, die unten schon stehen.
 - `foto` (optional): `{ "datei": "anlage.jpg", "position": "center 30%", "ki": false }` oder nur der Dateiname – Foto im Navy-Kopf (`website`, Aufruf), Pfad relativ zur Daten-Datei. Nur Fotos vom Nutzer, keine fremden Bilder aus dem Netz. `"ki": true` druckt den KI-Hinweis (Fußleiste bzw. unter dem Inhalt).
@@ -180,3 +180,5 @@ Für Werkzeuge mit Bilderzeugung (z. B. ChatGPT), wenn ein Plakat mit Bildwelt g
 - `assets/bruck-kirche.jpg` – Brucker Kirche (Stil `vereinszeitung`)
 - `scripts/render.mjs` – erzeugt HTML, PDF (A4, A5) und PNG (alle Formate) mit Playwright/Chromium, bettet Logos/Fotos ein und erzeugt den QR-Code (Paket `qrcode`)
 - `beispiele/weihnachtsfeier-2026.json` – Beispieldaten (Weihnachtsfeier 19.12.2026, ohne Deko)
+- `beispiele/cantine-cup-2027.json` – mehrtägiges Turnier mit Deko-Symbol und Programm-Zusatz (ohne Sponsorenlogo; Logos liefert der Nutzer, sie liegen nicht im Skill)
+- `beispiele/tennis-herren30-2027.json` – Layout „Aufruf“ ohne Termin (Mannschaft sucht Verstärkung) mit Kontakt-Pillen, Hashtags und QR-Code

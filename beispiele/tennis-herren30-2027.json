@@ -1,0 +1,48 @@
+{
+  "dateiname": "tennis-herren30-2027",
+  "art": "aufruf",
+  "abteilung": "Tennis",
+  "eyebrow": "1. Herren 30 · Landesliga 2",
+  "titel": [
+    "Verstärkung",
+    "gesucht!"
+  ],
+  "untertitel": "Tennis beim FSV Erlangen-Bruck – für unsere erste Herren-30-Mannschaft",
+  "punkte": [
+    {
+      "icon": "kalender",
+      "fett": "Sommer 2027:",
+      "text": "Wieder in der Landesliga 2"
+    },
+    {
+      "icon": "gruppe",
+      "text": "Wir suchen Spieler, die Lust auf ambitioniertes Tennis haben und gerne auch in den kommenden Jahren Teil unseres Teams sein wollen."
+    },
+    {
+      "icon": "platz",
+      "text": "Wir spielen auf unserer brandneuen Anlage mit Rebound-Ace-Belägen."
+    },
+    {
+      "icon": "pokal",
+      "text": "Sportlich haben wir einiges vor."
+    },
+    {
+      "icon": "bier",
+      "text": "Und wenn der letzte Ball gespielt ist, bleiben wir genauso gern noch zusammensitzen."
+    }
+  ],
+  "aufruf": "Hast du Bock, oder kennst du jemanden, der eine Mannschaft sucht? Dann melde dich gerne und teile den Post!",
+  "kontakt": {
+    "email": "tennis@fsverlangenbruck.de",
+    "web": "fsverlangenbruck.de/abteilung/tennis"
+  },
+  "hashtags": [
+    "#FSVErlangenBruck",
+    "#TennisErlangen",
+    "#Herren30",
+    "#Landesliga2"
+  ],
+  "deko": "tennis",
+  "akzent": "#D4E157",
+  "web": "fsverlangenbruck.de/abteilung/tennis"
+}

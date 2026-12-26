@@ -1,0 +1,57 @@
+{
+  "dateiname": "cantine-cup-2027",
+  "stil": "website",
+  "einladung": "präsentiert",
+  "eyebrow": "NLZ-Turnier · U11 · Jahrgang 2016",
+  "titel": [
+    "2. Brucker",
+    "Cantine Cup"
+  ],
+  "datum": "2027-06-12",
+  "datum_bis": "2027-06-13",
+  "zeit": null,
+  "ort": null,
+  "karte_zusatz": "Zuschauer herzlich willkommen!",
+  "programm_titel": "Das erwartet euch",
+  "programm_zusatz": "Fußball-Atmosphäre für die ganze Familie",
+  "programm": [
+    {
+      "icon": "pokal",
+      "text": "Titelverteidiger RB Leipzig"
+    },
+    {
+      "icon": "gruppe",
+      "text": "32 Mannschaften aus der Region und ganz Deutschland"
+    },
+    {
+      "icon": "ball",
+      "text": "Top-Jugendfußball"
+    },
+    {
+      "icon": "essen",
+      "text": "Speisen und Getränke"
+    }
+  ],
+  "programm_quadrat": [
+    {
+      "icon": "pokal",
+      "text": "Titelverteidiger RB Leipzig"
+    },
+    {
+      "icon": "gruppe",
+      "text": "32 Mannschaften"
+    },
+    {
+      "icon": "ball",
+      "text": "Top-Jugendfußball"
+    },
+    {
+      "icon": "essen",
+      "text": "Speisen und Getränke"
+    }
+  ],
+  "laufband": null,
+  "deko": "ball",
+  "sponsor": null,
+  "web": "fsverlangenbruck.de"
+}

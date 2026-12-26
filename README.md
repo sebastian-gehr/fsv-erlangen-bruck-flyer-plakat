@@ -107,7 +107,7 @@ npm install
 npx playwright install chromium
 ```
 
-Dann die Beispiel-Datei `beispiele/weihnachtsfeier-2026.json` kopieren, Texte ändern und rendern:
+Dann eine Beispiel-Datei aus `beispiele/` kopieren (Feier, Turnier mit Sponsor oder Aufruf ohne Termin), Texte ändern und rendern:
 
 ```bash
 node scripts/render.mjs meine-feier.json ausgabe                      # Stil website, alle Formate
@@ -125,7 +125,7 @@ Die Felder der Daten-Datei stehen in `SKILL.md` unter „Daten-Schema“. Endet 
 | `vorlage/flyer.html` | feste Vorlage mit allen drei Stilen |
 | `assets/` | Wappen (SVG) und Brucker Kirche |
 | `scripts/render.mjs` | erzeugt PDF und PNG aus einer Daten-Datei, mit QR-Code und Selbstprüfung |
-| `beispiele/` | Beispiel-Daten |
+| `beispiele/` | Beispiel-Daten: Weihnachtsfeier, 2. Brucker Cantine Cup (mehrtägiges Turnier), Tennis Herren 30 sucht Verstärkung (Aufruf ohne Termin) |
 
 ## Regeln
 
