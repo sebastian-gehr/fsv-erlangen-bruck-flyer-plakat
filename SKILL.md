@@ -75,7 +75,7 @@ Der Skill gibt **keine** Motive, Farben oder Symbole je Anlass vor. Die ausführ
 |---|---|---|
 | `website` (Standard) | Navy-Kopf mit Wappen, großer Titel, weiße Terminkarte mit blauem Kalenderblatt, graue Programm-Kacheln, dunkle Fußleiste | Normalfall, passt zur Website |
 | `vereinszeitung` | Weiße Seite mit blauen, schräg abgeschnittenen Bändern, großes Wappen vor der Brucker Kirche, Programm mit blauen Kreis-Symbolen; das Band unten zeigt `programm_zusatz` | Aushänge im Stil der Vereinszeitung |
-| `typo` | Ganz in FSV-Blau, Titel und Datum riesig in Großbuchstaben, schräges Navy-Laufband mit den Programmpunkten (`laufband`), Programm unten im weißen Feld | Plakate, die man von Weitem lesen soll |
+| `typo` | Ganz in FSV-Blau, Titel und Datum (Tag und Monat, ohne Jahr) riesig in Großbuchstaben, schräges Navy-Laufband mit den Programmpunkten (`laufband`), Programm unten im weißen Feld | Plakate, die man von Weitem lesen soll |
 
 ### Symbole (`icon`, `deko`)
 

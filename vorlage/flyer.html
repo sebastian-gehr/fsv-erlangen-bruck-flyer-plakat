@@ -189,7 +189,6 @@ body{font-family:'Barlow',Arial,sans-serif;color:var(--text);-webkit-print-color
 .ty-gross{font-family:'Barlow Condensed',sans-serif;font-weight:800;line-height:.8}
 .ty-neben{display:flex;flex-direction:column}
 .ty-neben .c{font-family:'Barlow Condensed',sans-serif;font-weight:700;line-height:1}
-.ty-neben .j{font-family:'Barlow Condensed',sans-serif;font-weight:700;line-height:1}
 .ty-band{background:var(--navy);transform:rotate(-3deg);display:flex;align-items:center;white-space:nowrap;overflow:hidden;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;flex:none}
 .ty-band svg{flex:none;color:var(--akzent)}
 .ty-unten{flex:1;background:#fff;color:var(--text);display:flex;flex-direction:column}
@@ -212,7 +211,6 @@ body{font-family:'Barlow',Arial,sans-serif;color:var(--text);-webkit-print-color
 .ty.f-a4 .ty-gross{font-size:196px}
 .ty.f-a4 .ty-neben{gap:6px;padding-bottom:6px}
 .ty.f-a4 .ty-neben .c{font-size:44px}
-.ty.f-a4 .ty-neben .j{font-size:40px}
 .ty.f-a4 .ty-band{margin:44px -40px 0;height:72px;gap:22px;padding-left:80px;font-size:32px}
 .ty.f-a4 .ty-band svg{width:22px;height:22px}
 .ty.f-a4 .ty-unten{margin-top:36px;padding:34px 56px 30px;gap:14px}
@@ -234,7 +232,6 @@ body{font-family:'Barlow',Arial,sans-serif;color:var(--text);-webkit-print-color
 .ty.f-quadrat .ty-gross{font-size:168px}
 .ty.f-quadrat .ty-neben{gap:6px;padding-bottom:4px}
 .ty.f-quadrat .ty-neben .c{font-size:44px}
-.ty.f-quadrat .ty-neben .j{font-size:40px}
 .ty.f-quadrat .ty-band{margin:38px -40px 0;height:70px;gap:22px;padding-left:90px;font-size:32px}
 .ty.f-quadrat .ty-band svg{width:22px;height:22px}
 .ty.f-quadrat .ty-unten{margin-top:30px;padding:30px 64px 26px;gap:12px}
@@ -777,7 +774,7 @@ function renderTypo(root, d, fmt){
   const n = el('div','ty-neben'); zeile.appendChild(n);
   n.appendChild(el('span','c', dk.wt));
   if (d.zeit) n.appendChild(el('span','c', d.zeit));
-  n.appendChild(el('span','j', String(dk.jahr)));
+  // Jahr bewusst weggelassen: Das Plakat wirbt für den nächsten Termin, Tag und Monat genügen
 
   const band = el('div','ty-band'); page.appendChild(band);
   // Laufband: eigene Stichworte, sonst die Eyebrow („NLZ-Turnier · U11 …“), sonst die Programmpunkte
