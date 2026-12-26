@@ -1,66 +1,88 @@
 ---
 name: fsv-erlangen-bruck-flyer-plakat
-description: Erstellt Flyer und Plakate für Veranstaltungen des FSV Erlangen-Bruck (Weihnachtsfeier, Fasching, Sommerfest, Tennis-Vereinsmeisterschaften, Kleinfeldturnier …) im Vereinsdesign als A4-Plakat, A5-Flyer (PDF) und Social-Media-Quadrat (PNG). Verwenden, wenn ein Flyer, Plakat, Aushang oder Social-Media-Bild für eine Vereinsveranstaltung gebraucht wird.
+description: Erstellt Flyer und Plakate für Veranstaltungen und Aktionen des FSV Erlangen-Bruck (Feste, Turniere, Vereinsmeisterschaften, Mitgliedersuche …) im Vereinsstil als A4-Plakat, A5-Flyer (PDF) und Social-Media-Quadrat (PNG). Verwenden, wenn ein Flyer, Plakat, Aushang oder Social-Media-Bild für den Verein gebraucht wird.
 ---
 
 # FSV Erlangen-Bruck – Flyer und Plakate
 
-Mit diesem Skill entstehen Plakate und Flyer für Veranstaltungen des **FSV Erlangen-Bruck e.V.** – immer im Vereinsdesign der Website (fsverlangenbruck.de) und der Vereinszeitung. Wer ihn nutzt, nennt nur die Eckdaten, z. B.:
+Mit diesem Skill entstehen Plakate und Flyer für den **FSV Erlangen-Bruck e.V.** im Stil des Vereins (Website fsverlangenbruck.de, Vereinszeitung, bisherige Vereinsplakate). Wer ihn nutzt, nennt nur die Eckdaten, z. B.:
 
-> Weihnachtsfeier, Sa 19.12.2026, 16–22 Uhr, ehemaliges Birkenwäldchen, Glühwein, Grill, Crêpes, Posaunenchor Bruck, Feuerkörbe
+> Sommerfest, Sa 03.07.2027, ab 14 Uhr, Sportgelände, Grill, Kuchen, Kinderprogramm
 
-Daraus wird eine **feste Vorlage** gefüllt und gerendert. Keine KI-Bildgenerierung: Logo, Schriften und Farben kommen immer aus der Vorlage, damit jeder Flyer gleich aussieht und keine Texte verfälscht werden.
+**Der Skill legt nur den FSV-Stil fest, keine Themen.** Ob ein Plakat weihnachtlich, sommerlich, faschingshaft oder sportlich wirken soll, ergibt sich aus der Anfrage. Die ausführende KI ergänzt passende Motive selbst (siehe „Anlass und Stimmung“). Ohne solchen Wunsch bleibt das Plakat neutral im Vereinsstil.
 
-## Ablauf
+Zwei Wege:
 
-1. **Eckdaten klären.** Stil: ohne Wunsch immer `website` (siehe „Stile“); die anderen nur auf Nachfrage oder wenn ausdrücklich gewünscht. Pflicht: Anlass, Titel, Datum, Uhrzeit, Ort. Optional: Zeile über dem Titel (`eyebrow`, z. B. „Gemeinsamer Jahresausklang“ oder „Tennisabteilung“), Programmpunkte, ein Hinweis (z. B. „Eintritt frei“, „Anmeldung bis …“). Fehlt eine Pflichtangabe, kurz nachfragen. **Nichts erfinden** – keine Preise, Namen, Uhrzeiten oder Programmpunkte, die nicht genannt wurden.
-2. **Daten-JSON schreiben** (Schema unten). Texte kurz halten: Titel 1–2 Wörter (lange Wörter mit Bindestrich auf zwei Zeilen trennen, z. B. `["Weihnachts-", "feier"]`), Programmpunkte höchstens 4 Wörter.
-3. **Dateien des Skills nutzen, nicht nachbauen:** `vorlage/flyer.html` (Layout, Farben, Symbole), `assets/fsv-wappen.svg` (Wappen als Vektorgrafik), `scripts/render.mjs` (Rendern). Nichts davon ändern.
-4. **Rendern:** `node <skill-ordner>/scripts/render.mjs daten.json ausgabe` – optional `--stil=vereinszeitung|typo` und `--formate=a4,a5,quadrat` (Standard: Stil aus `stil` im JSON bzw. `website`, alle drei Formate). Ergebnis: `<dateiname>[-stil]-a4.pdf/.png`, `-a5.pdf/.png`, `-quadrat.png`. Wer alle Stile vergleichen will: dreimal mit unterschiedlichem `--stil` aufrufen.
+- **A – Vorlage rendern (Standard).** Feste HTML-Vorlage füllen und mit dem Skript als PDF/PNG ausgeben. Logo, Schriften und Farben kommen immer aus der Vorlage, Texte werden nicht verfälscht. Immer nehmen, wenn Code ausgeführt werden kann.
+- **B – Freies Bildplakat.** Nur wenn ausdrücklich ein Plakat mit Fotos/Bildwelt gewünscht ist oder das Werkzeug keinen Code ausführen kann, aber Bilder erzeugt. Dann gelten die Regeln unter „FSV-Stil“ und „Weg B“.
+
+## FSV-Stil (gilt für beide Wege)
+
+Abgeleitet aus Website, Vereinszeitung und bisherigen Plakaten (z. B. Brucker Cantine Cup, Tennis Herren 30).
+
+**Absender**
+- Wappen oben links, gut sichtbar. Immer das Original aus `assets/fsv-wappen.svg` (blauer Schild, schwarz-weißer Rand, Schrift „F.S.V. / ERLANGEN / BRUCK / E.V.“). Nie neu zeichnen, verzerren, umfärben oder beschneiden.
+- Schreibweise immer **„FSV Erlangen-Bruck“** mit Bindestrich, auch in Großbuchstaben („FSV ERLANGEN-BRUCK“) und auf Trikots. Nie „FSV Bruck“.
+- Abteilung bei Bedarf neben dem Wappen, durch einen schmalen Strich getrennt (z. B. „Tennis“, „Jugendfußball“).
+
+**Farben**
+- FSV-Blau `#0073B6`, Navy `#0B3A5B`, Dunkel `#0B2233`, Hellblau `#8EC5EA`, Weiß. Blau und Navy prägen jedes Plakat.
+- Text auf Blau oder Navy ist weiß, Text auf Hellblau oder Weiß ist Navy/Dunkel.
+- Farben von Partnern (z. B. Rot eines Namenssponsors) nur im Sponsorenlogo oder sparsam beim Sponsornamen; FSV-Blau bleibt die Hauptfarbe. Kein Orange.
+
+**Schrift**
+- Kräftig und kompakt: Barlow Condensed (Titel, Datum, Bänder) und Barlow (Text). Titel groß, gern in Großbuchstaben; höchstens zwei Schriften.
+
+**Gestaltungselemente**
+- Schräg abgeschnittene Bänder (Vereinszeitung) oder Bänder mit rauer Pinselkante (Plakate) in Navy, Blau oder Hellblau hinter Überschriften und Kernaussagen.
+- Datum groß, mit Kalender-Symbol; Uhrzeit und Ort direkt darunter.
+- Informationen als kurze Punkte mit einfachen Linien-Symbolen (weiß auf dunklem, blau auf hellem Grund), in einer Reihe oder Liste – nie als Fließtext.
+- Kontakt und Web unten, gern als schmale Navy-Pillen (`tennis@fsverlangenbruck.de`, `fsverlangenbruck.de/…`); für Social Media Hashtags wie `#FSVErlangenBruck`.
+- Klare Reihenfolge: Wappen/Verein → Titel → Datum, Zeit, Ort → 3–8 Punkte → Kontakt/Web.
+
+**Inhalt**
+- Nichts erfinden: keine Preise, Namen, Uhrzeiten, Gegner, Teilnehmerzahlen oder Programmpunkte, die nicht genannt wurden.
+- Personen nie farbig hervorheben.
+- Fremde Logos (Sponsoren, Gastvereine) nur als Originaldatei vom Nutzer, nie von einer KI nachzeichnen lassen.
+
+## Anlass und Stimmung
+
+Der Skill gibt **keine** Motive, Farben oder Symbole je Anlass vor. Die ausführende KI entscheidet anhand der Anfrage, ob und wie ein Plakat anlassbezogen wirkt (z. B. weihnachtlich, Fasching, Sommer, Turnieratmosphäre):
+
+- Motive ergänzen das FSV-Design, sie ersetzen es nicht: Wappen, Blau/Navy und Schrift bleiben.
+- Akzentfarben nur für Deko, nie für Text.
+- Weg A: dafür die Felder `deko` (Symbolname, siehe „Symbole“) und `akzent` (Hexfarbe) setzen. Ohne diese Felder hat das Plakat keine Deko.
+- Weg B: Motive in Bildwelt und Hintergrund einbauen.
+- Im Zweifel neutral lassen und kurz fragen, ob eine bestimmte Stimmung gewünscht ist.
+
+## Weg A – Vorlage rendern
+
+1. **Eckdaten klären.** Stil: ohne Wunsch immer `website` (siehe „Stile“). Pflicht: Titel, Datum, Uhrzeit, Ort. Optional: Zeile über dem Titel (`eyebrow`, z. B. „Tennisabteilung“), Programmpunkte, ein Hinweis (z. B. „Eintritt frei“, „Anmeldung bis …“). Fehlt eine Pflichtangabe, kurz nachfragen.
+2. **Daten-JSON schreiben** (Schema unten). Texte kurz halten: Titel 1–2 Wörter (lange Wörter mit Bindestrich auf zwei Zeilen trennen, z. B. `["Vereinsmeister-", "schaften"]`), Programmpunkte höchstens 4 Wörter.
+3. **Dateien des Skills nutzen, nicht nachbauen:** `vorlage/flyer.html` (Layout, Farben, Symbole), `assets/fsv-wappen.svg` (Wappen), `scripts/render.mjs` (Rendern). Nichts davon ändern.
+4. **Rendern:** `node <skill-ordner>/scripts/render.mjs daten.json ausgabe` – optional `--stil=vereinszeitung|typo` und `--formate=a4,a5,quadrat` (Standard: Stil aus `stil` im JSON bzw. `website`, alle drei Formate). Ergebnis: `<dateiname>[-stil]-a4.pdf/.png`, `-a5.pdf/.png`, `-quadrat.png`.
    - Fehlt Playwright: `npm i playwright && npx playwright install chromium` versuchen. Geht das nicht (kein Netz), liefert das Skript nur die HTML-Dateien; diese als Ergebnis geben mit dem Hinweis „im Browser öffnen → Drucken → Als PDF speichern, Ränder: keine, Hintergrundgrafiken an“.
-   - Warnungen des Skripts (Exit-Code 2) beachten: Titel zu lang, Programm zu lang, Schrift nicht geladen. Texte kürzen und neu rendern.
+   - Warnungen des Skripts (Exit-Code 2) beachten: Titel zu lang, Programm zu lang, unbekanntes Symbol, Schrift nicht geladen. Texte kürzen und neu rendern.
 5. **Prüfen:** die PNGs ansehen (Datum, Wochentag, Uhrzeit, Ort, Schreibweise „FSV Erlangen-Bruck“). Dann alle Dateien als Entwurf zur Freigabe übergeben.
 
-## Stile (`stil`)
+### Stile (`stil`)
 
 | Wert | Aussehen | Wofür |
 |---|---|---|
-| `website` (Standard) | Navy-Kopf mit Wappen, großer Titel, weiße Terminkarte mit blauem Kalenderblatt, graue Programm-Kacheln, dunkle Fußleiste | Normalfall, passt zur neuen Website |
-| `vereinszeitung` | Weiße Seite mit blauen, schräg abgeschnittenen Bändern wie in der Vereinszeitung, großes Wappen vor der Brucker Kirche, Programm mit blauen Kreis-Symbolen; das Band unten zeigt `programm_zusatz` | Aushänge im Stil der Vereinszeitung |
+| `website` (Standard) | Navy-Kopf mit Wappen, großer Titel, weiße Terminkarte mit blauem Kalenderblatt, graue Programm-Kacheln, dunkle Fußleiste | Normalfall, passt zur Website |
+| `vereinszeitung` | Weiße Seite mit blauen, schräg abgeschnittenen Bändern, großes Wappen vor der Brucker Kirche, Programm mit blauen Kreis-Symbolen; das Band unten zeigt `programm_zusatz` | Aushänge im Stil der Vereinszeitung |
 | `typo` | Ganz in FSV-Blau, Titel und Datum riesig in Großbuchstaben, schräges Navy-Laufband mit den Programmpunkten (`laufband`), Programm unten im weißen Feld | Plakate, die man von Weitem lesen soll |
 
-## Gestaltungsregeln (nicht ändern)
+### Symbole (`icon`, `deko`)
 
-- Farben: FSV-Blau `#0073B6`, Navy `#0B3A5B`, Fußleiste `#0B2233`, Kachelfläche `#F1F6FA`, Text `#14212B`. **Text auf Blau oder Navy ist immer weiß** (bzw. die hellen Töne aus der Vorlage). Kein Orange.
-- Schriften: Barlow (Text) und Barlow Condensed (Titel, Datum).
-- Akzentfarbe je Anlass **nur für die Deko-Symbole** (Sterne, Konfetti, Bälle …), nie für Text.
-- Wappen nie verzerren, umfärben oder beschneiden; immer „FSV Erlangen-Bruck“, nie „FSV Bruck“.
-- Kacheln ohne Rahmen, Ecken 8 px; Schatten nur auf der Terminkarte.
-- Personen nicht farbig hervorheben.
+Programm: `getraenke` (Tasse/Heißgetränk), `bier`, `grill`, `essen` (Besteck), `crepes`, `kuchen`, `blasmusik`, `musik`, `tanz`, `feuer`, `gespraech`, `kinder`, `gruppe` (Zuschauer, Mannschaft), `tombola`, `pokal`, `ball`, `tennis`, `maske`, `sonne`, `kalender`, `mail`, `info`.
+Zusätzlich als Deko geeignet: `stern`, `konfetti`, `sonne`, `ball`, `tennis`, `maske`, `feuer`. Ohne `icon` erscheint `info`.
 
-## Anlässe (`anlass`)
-
-| Wert | Akzent | Deko |
-|---|---|---|
-| `weihnachten` | Gold `#F2C94C` | Sterne |
-| `fasching` | Rosa `#F48FB1` | Konfetti |
-| `sommerfest` | Sonnengelb `#FFD54F` | Sonnen |
-| `tennis` | Ballgelb `#D4E157` | Tennisbälle |
-| `fussball` | Rasengrün `#8BD3A0` | Fußbälle |
-| `allgemein` | Hellblau `#8EC5EA` | Sterne |
-
-Andere Anlässe: `allgemein` nehmen, oder `akzent` (Hexfarbe) und `deko` (ein Symbolname) direkt setzen.
-
-## Symbole (`icon`)
-
-`getraenke` (Tasse/Glühwein), `bier`, `grill`, `essen` (Besteck), `crepes`, `kuchen`, `blasmusik` (Posaunenchor, Blaskapelle), `musik`, `tanz`, `feuer`, `gespraech`, `kinder`, `tombola`, `pokal`, `ball`, `tennis`, `maske` (Fasching), `sonne`, `info`, `stern`, `konfetti`.
-
-## Daten-Schema
+### Daten-Schema
 
 ```json
 {
   "dateiname": "weihnachtsfeier-2026",
-  "anlass": "weihnachten",
   "stil": "website",
   "eyebrow": "Gemeinsamer Jahresausklang",
   "titel": ["Weihnachts-", "feier"],
@@ -75,21 +97,13 @@ Andere Anlässe: `allgemein` nehmen, oder `akzent` (Hexfarbe) und `deko` (ein Sy
     { "icon": "getraenke", "text": "Glühwein und andere Getränke" },
     { "icon": "grill", "text": "Spezialitäten vom Grill" },
     { "icon": "crepes", "text": "Crêpes" },
-    { "icon": "blasmusik", "text": "Posaunenchor Bruck" },
-    { "icon": "feuer", "text": "Feuerkörbe" },
-    { "icon": "musik", "text": "Musikalischer Hintergrund" },
-    { "icon": "gespraech", "text": "Nette Gespräche" }
+    { "icon": "blasmusik", "text": "Posaunenchor Bruck" }
   ],
-  "programm_quadrat": [
-    { "icon": "getraenke", "text": "Glühwein und Getränke" },
-    { "icon": "grill", "text": "Spezialitäten vom Grill" },
-    { "icon": "crepes", "text": "Crêpes" },
-    { "icon": "blasmusik", "text": "Posaunenchor Bruck" },
-    { "icon": "feuer", "text": "Feuerkörbe" },
-    { "icon": "musik", "text": "Musik und nette Gespräche" }
-  ],
+  "programm_quadrat": null,
   "hinweis": null,
   "laufband": null,
+  "deko": null,
+  "akzent": null,
   "einladung": "lädt ein",
   "web": "fsverlangenbruck.de"
 }
@@ -98,9 +112,21 @@ Andere Anlässe: `allgemein` nehmen, oder `akzent` (Hexfarbe) und `deko` (ein Sy
 - `datum` / `datum_bis` im Format JJJJ-MM-TT; Wochentag und Monat berechnet die Vorlage selbst. `datum_bis` für mehrtägige Veranstaltungen.
 - `zeit` mit Halbgeviertstrich und Leerzeichen: „16:00 – 22:00 Uhr“ oder „ab 10:00 Uhr“.
 - `karte_zusatz`: dritte Zeile in der Terminkarte (z. B. „Eintritt frei“).
-- `laufband` (nur Stil `typo`): kurze Stichworte fürs Laufband, z. B. `["Glühwein", "Grill", "Crêpes"]`; ohne Angabe die Programmpunkte.
+- `deko` / `akzent`: nur setzen, wenn eine Stimmung gewünscht ist (siehe „Anlass und Stimmung“). `deko` erscheint als Symbole im Kopf (`website`), neben dem Motto (`vereinszeitung`) bzw. oben rechts und im Laufband (`typo`).
+- `laufband` (nur Stil `typo`): kurze Stichworte, z. B. `["Grill", "Kuchen", "Musik"]`; ohne Angabe die Programmpunkte.
 - A4/A5: höchstens 8 Programmpunkte. Quadrat: höchstens 6 (`programm_quadrat`, sonst die ersten 6 aus `programm`); `hinweis` erscheint nur auf A4/A5.
-- A5 ist das A4-Layout verkleinert, gut für Handzettel; A4 für Aushänge; Quadrat (1080 × 1080) für Instagram, Facebook und WhatsApp-Status.
+- A5 ist das A4-Layout verkleinert (Handzettel); A4 für Aushänge; Quadrat (1080 × 1080) für Instagram, Facebook und WhatsApp-Status.
+
+## Weg B – Freies Bildplakat
+
+Für Werkzeuge mit Bilderzeugung (z. B. ChatGPT), wenn ein Plakat mit Bildwelt gewünscht ist:
+
+- Wappen als Datei (`assets/fsv-wappen.svg` bzw. PNG daraus) mitgeben und unverändert oben links einsetzen; die Bild-KI soll es nicht nachzeichnen. Falls doch: Schild, Schrift und Farben gegen das Original prüfen.
+- Aufbau und Farben wie unter „FSV-Stil“: dunkler Navy-/Blau-Grund oder Foto, Überschriften auf Pinsel- oder Schrägbändern, weiße Großbuchstaben, Infopunkte mit weißen Linien-Symbolen, Kontakt unten.
+- Bildwelt: echter Vereinssport und Gemeinschaft passend zur Abteilung (Fußballplatz, Tennisanlage, Halle, Vereinsheim); Trikots in FSV-Blau mit weißer Aufschrift „FSV Erlangen-Bruck“. Stimmung (Abendlicht, Flutlicht, Schnee …) nur nach Anfrage.
+- Alle Texte nach dem Erzeugen Buchstabe für Buchstabe prüfen (Bild-KIs verschreiben sich); Fehler korrigieren oder neu erzeugen.
+- Bei fotorealistischen KI-Bildern unten klein: „Hinweis: KI-generiert, Bild dient nur zur Veranschaulichung.“
+- Keine echten Personen oder fremden Logos erzeugen; diese nur aus vom Nutzer gelieferten Dateien.
 
 ## Dateien im Skill
 
@@ -108,4 +134,4 @@ Andere Anlässe: `allgemein` nehmen, oder `akzent` (Hexfarbe) und `deko` (ein Sy
 - `assets/fsv-wappen.svg` – Wappen als Vektorgrafik (Blau `#006EB7`, Schwarz, Weiß)
 - `assets/bruck-kirche.jpg` – Brucker Kirche (Stil `vereinszeitung`)
 - `scripts/render.mjs` – erzeugt HTML, PDF (A4, A5) und PNG (alle Formate) mit Playwright/Chromium
-- `beispiele/weihnachtsfeier-2026.json` – Beispieldaten (Weihnachtsfeier 19.12.2026)
+- `beispiele/weihnachtsfeier-2026.json` – Beispieldaten (Weihnachtsfeier 19.12.2026, ohne Deko)

@@ -4,6 +4,8 @@ KI-Skill und Vorlage für Veranstaltungsflyer des FSV Erlangen-Bruck e.V. im Ver
 
 Man nennt nur die Eckdaten, der Rest kommt aus einer festen Vorlage – Wappen, Farben und Schriften stimmen immer, und die KI erfindet nichts dazu.
 
+Der Skill legt nur den Stil des Vereins fest, keine Themen: Soll ein Plakat weihnachtlich, sommerlich oder nach Fasching aussehen, sagt man das einfach dazu, und die KI ergänzt passende Motive.
+
 ![Drei Stile am Beispiel Weihnachtsfeier: Website, Vereinszeitung, Typo](docs/vorschau.png)
 
 | Stil | Aussehen |
@@ -82,11 +84,13 @@ npx skills remove fsv-erlangen-bruck-flyer-plakat
 
 Zum Beispiel ChatGPT im Browser: Den Inhalt von [`SKILL.md`](SKILL.md) als Anleitung in den Chat geben und die Eckdaten nennen. Die KI schreibt daraus die Daten-Datei (JSON); gerendert wird dann lokal wie unter [Ohne KI](#ohne-ki).
 
+Soll die KI stattdessen ein freies Bildplakat erzeugen, zusätzlich das Wappen (`assets/fsv-wappen.svg`) hochladen. Die Regeln dafür stehen in `SKILL.md` unter „FSV-Stil“ und „Weg B“.
+
 ## Verwendung
 
 Nach der Installation reicht ein Satz, zum Beispiel:
 
-> Flyer für die Weihnachtsfeier, Sa 19.12.2026, 16–22 Uhr, ehemaliges Birkenwäldchen, Glühwein, Grill, Crêpes, Posaunenchor Bruck
+> Flyer für die Weihnachtsfeier, Sa 19.12.2026, 16–22 Uhr, ehemaliges Birkenwäldchen, Glühwein, Grill, Crêpes, Posaunenchor Bruck – bitte weihnachtlich
 
 > Plakat für die Tennis-Vereinsmeisterschaften 10.–11.07.2027 ab 10 Uhr, Tennisanlage, im Stil Vereinszeitung
 
@@ -115,7 +119,7 @@ Die Felder der Daten-Datei stehen in `SKILL.md` unter „Daten-Schema“. Die Sc
 
 | Datei | Zweck |
 |---|---|
-| `SKILL.md` | Anleitung für die KI: Ablauf, Stile, Gestaltungsregeln, Daten-Schema |
+| `SKILL.md` | Anleitung für die KI: FSV-Stil, Ablauf, Stile, Daten-Schema, Regeln für freie Bildplakate |
 | `vorlage/flyer.html` | feste Vorlage mit allen drei Stilen |
 | `assets/` | Wappen (SVG) und Brucker Kirche |
 | `scripts/render.mjs` | erzeugt PDF und PNG aus einer Daten-Datei |

@@ -273,6 +273,10 @@ body{font-family:'Barlow',Arial,sans-serif;color:var(--text);-webkit-print-color
 <symbol id="i-ort" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
 <symbol id="i-stern" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 17l-6.5 4 2-7.5L2 9h7z"/></symbol>
+<symbol id="i-gruppe" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2"/><circle cx="19" cy="9" r="2"/><path d="M7 20v-3a5 5 0 0 1 10 0v3M2 19v-2a3 3 0 0 1 4-2.8M22 19v-2a3 3 0 0 0-4-2.8"/></symbol>
+<symbol id="i-kalender" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-punkt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="currentColor"/></symbol>
 <symbol id="i-konfetti" viewBox="0 0 24 24"><path d="M4 20l5-14 9 9z"/><path d="M14 4l1 2M19 6l-2 1M20 11h-2M11 3v2"/></symbol>
 </defs>
 </svg>
@@ -284,14 +288,19 @@ const LOGO = "LOGO_DATA_URI";
 const KIRCHE = "KIRCHE_DATA_URI";
 const STIL = /*STIL*/null;
 
-const ANLAESSE = {
-  weihnachten: { akzent: '#F2C94C', deko: 'stern' },
-  fasching:    { akzent: '#F48FB1', deko: 'konfetti' },
-  sommerfest:  { akzent: '#FFD54F', deko: 'sonne' },
-  tennis:      { akzent: '#D4E157', deko: 'tennis' },
-  fussball:    { akzent: '#8BD3A0', deko: 'ball' },
-  allgemein:   { akzent: '#8EC5EA', deko: 'stern' },
-};
+// Keine Vorgaben je Anlass: Deko-Symbol (deko) und Akzentfarbe (akzent) setzt nur, wer sie im JSON angibt.
+const AKZENT_STANDARD = '#8EC5EA'; // Hellblau aus dem FSV-Design
+function dekoSymbol(d){
+  if (!d.deko) return null;
+  if (document.getElementById('i-'+d.deko)) return d.deko;
+  WARNUNGEN.push('Unbekanntes Deko-Symbol „'+d.deko+'“ – ohne Deko gerendert');
+  return null;
+}
+function programmIcon(name){
+  if (name && document.getElementById('i-'+name)) return name;
+  if (name) WARNUNGEN.push('Unbekanntes Symbol „'+name+'“ – „info“ verwendet');
+  return 'info';
+}
 const MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const MON_KURZ = ['Jan','Feb','März','Apr','Mai','Juni','Juli','Aug','Sep','Okt','Nov','Dez'];
 const WTAGE = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
@@ -309,17 +318,17 @@ function datumTeile(iso){ const [y,m,d]=iso.split('-').map(Number); const dt=new
 function render(){
   const d = DATA, fmt = FORMAT === 'quadrat' ? 'quadrat' : 'a4';
   // Stil „website“ (Standard)
-  const a = ANLAESSE[d.anlass] || ANLAESSE.allgemein;
   const root = document.getElementById('flyer');
   const page = el('div', 'page f-'+fmt); root.appendChild(page);
-  page.style.setProperty('--akzent', d.akzent || a.akzent);
+  page.style.setProperty('--akzent', d.akzent || AKZENT_STANDARD);
 
   page.appendChild(el('div','kopf'));
-  // Deko: vier Symbole rechts im Kopf
+  // Deko (nur wenn im JSON gesetzt): vier Symbole rechts im Kopf
+  const dk0 = dekoSymbol(d);
   const dekoPos = fmt==='quadrat'
     ? [[110,70,40,1.6],[190,170,22,2],[90,280,58,1.2],[230,400,24,2]]
     : [[90,64,34,1.6],[160,150,20,2],[56,236,52,1.2],[110,420,22,2]];
-  dekoPos.forEach(([r,t,s,w])=>{ const i=icon(d.deko||a.deko,{stroke:w}); i.setAttribute('class','deko'); Object.assign(i.style,{right:r+'px',top:t+'px',width:s+'px',height:s+'px'}); page.appendChild(i); });
+  if (dk0) dekoPos.forEach(([r,t,s,w])=>{ const i=icon(dk0,{stroke:w}); i.setAttribute('class','deko'); Object.assign(i.style,{right:r+'px',top:t+'px',width:s+'px',height:s+'px'}); page.appendChild(i); });
 
   const v = el('div','verein');
   const img = el('img'); img.src = LOGO; img.alt = 'Wappen FSV Erlangen-Bruck'; v.appendChild(img);
@@ -356,7 +365,7 @@ function render(){
   pr.appendChild(kz);
   const liste = fmt==='quadrat' ? (d.programm_quadrat || d.programm.slice(0,6)) : d.programm;
   const r = el('div','raster');
-  liste.forEach(it=>{ const c=el('div','kachel'); c.appendChild(icon(it.icon||'stern')); c.appendChild(el('span',null,it.text)); r.appendChild(c); });
+  liste.forEach(it=>{ const c=el('div','kachel'); c.appendChild(icon(programmIcon(it.icon))); c.appendChild(el('span',null,it.text)); r.appendChild(c); });
   pr.appendChild(r);
   if (d.hinweis) pr.appendChild(el('div','hinweis', d.hinweis));
   page.appendChild(pr);
@@ -398,9 +407,9 @@ function pruefeUeberlauf(page, inhalt, fuss){
 }
 
 // ---------- Stil „vereinszeitung“ ----------
-function renderVZ(root, d, a, fmt){
+function renderVZ(root, d, fmt){
   const page = el('div', `page vz f-${fmt}`); root.appendChild(page);
-  page.style.setProperty('--akzent', d.akzent || a.akzent);
+  page.style.setProperty('--akzent', d.akzent || AKZENT_STANDARD);
   const band = el('div','vz-band'); page.appendChild(band);
   band.appendChild(el('div','vz-verein','FSV Erlangen-Bruck e.V.'));
   const h1 = el('h1','vz-titel'); band.appendChild(h1);
@@ -419,12 +428,13 @@ function renderVZ(root, d, a, fmt){
 
   page.appendChild(el('div','vz-tab', d.programm_titel || 'Das erwartet euch'));
   const r = el('div','vz-raster'); page.appendChild(r);
-  programmListe(d, fmt, 6).forEach(it=>{ const c=el('div','vz-punkt'); const k=el('span','vz-kreis'); k.appendChild(icon(it.icon||'stern')); c.appendChild(k); c.appendChild(el('span',null,it.text)); r.appendChild(c); });
+  programmListe(d, fmt, 6).forEach(it=>{ const c=el('div','vz-punkt'); const k=el('span','vz-kreis'); k.appendChild(icon(programmIcon(it.icon))); c.appendChild(k); c.appendChild(el('span',null,it.text)); r.appendChild(c); });
   if (d.hinweis) page.appendChild(el('div','vz-hinweis', d.hinweis));
   page.appendChild(el('div','vz-luecke'));
 
   const f = el('div','vz-fuss'); page.appendChild(f);
-  const m = el('div','vz-motto'); m.appendChild(icon(d.deko||a.deko)); m.appendChild(el('span',null, d.programm_zusatz ? d.programm_zusatz[0].toUpperCase()+d.programm_zusatz.slice(1) : 'FSV Erlangen-Bruck e.V.')); m.appendChild(icon(d.deko||a.deko)); f.appendChild(m);
+  const dz = dekoSymbol(d);
+  const m = el('div','vz-motto'); if (dz) m.appendChild(icon(dz)); m.appendChild(el('span',null, d.programm_zusatz ? d.programm_zusatz[0].toUpperCase()+d.programm_zusatz.slice(1) : 'FSV Erlangen-Bruck e.V.')); if (dz) m.appendChild(icon(dz)); f.appendChild(m);
   f.appendChild(el('div','vz-impressum', `FSV Erlangen-Bruck e.V.  |  seit 1916  |  ${d.web || 'fsverlangenbruck.de'}`));
 
   // Titel: getrennte Wörter („Weihnachts-“ + „feier“) möglichst in eine Zeile
@@ -444,12 +454,13 @@ function renderVZ(root, d, a, fmt){
 }
 
 // ---------- Stil „typo“ ----------
-function renderTypo(root, d, a, fmt){
+function renderTypo(root, d, fmt){
   const page = el('div', `page ty f-${fmt}`); root.appendChild(page);
-  page.style.setProperty('--akzent', d.akzent || a.akzent);
+  page.style.setProperty('--akzent', d.akzent || AKZENT_STANDARD);
   const top = el('div','ty-top'); page.appendChild(top);
   const v = el('div','ty-verein'); const img = el('img'); img.src = LOGO; img.alt = 'Wappen FSV Erlangen-Bruck'; v.appendChild(img); v.appendChild(el('span',null,'FSV Erlangen-Bruck e.V.')); top.appendChild(v);
-  top.appendChild(icon(d.deko||a.deko,{stroke:'1.5'}));
+  const dt = dekoSymbol(d);
+  if (dt) top.appendChild(icon(dt,{stroke:'1.5'}));
 
   const h1 = el('h1','ty-titel'); page.appendChild(h1);
   titelZeilen(d).forEach((z,i)=>{ if(i) h1.appendChild(document.createElement('br')); h1.appendChild(document.createTextNode(z)); });
@@ -465,13 +476,13 @@ function renderTypo(root, d, a, fmt){
   const band = el('div','ty-band'); page.appendChild(band);
   const worte = d.laufband || d.programm.map(p=>p.text);
   const folge = [...worte, ...worte];
-  folge.forEach((w,i)=>{ if(i) band.appendChild(icon(d.deko||a.deko)); band.appendChild(el('span',null,w)); });
+  folge.forEach((w,i)=>{ if(i) band.appendChild(icon(dt || 'punkt')); band.appendChild(el('span',null,w)); });
 
   const u = el('div','ty-unten'); page.appendChild(u);
   if (d.eyebrow) u.appendChild(el('div','ty-eyebrow', d.eyebrow));
   if (d.ort){ const o = el('div','ty-ort'); o.appendChild(icon('ort',{stroke:'2.2'})); o.appendChild(el('span',null,d.ort)); u.appendChild(o); }
   const r = el('div','ty-raster'); u.appendChild(r);
-  programmListe(d, fmt, 6).forEach(it=>{ const c=el('div','ty-punkt'); c.appendChild(icon(it.icon||'stern')); c.appendChild(el('span',null,it.text)); r.appendChild(c); });
+  programmListe(d, fmt, 6).forEach(it=>{ const c=el('div','ty-punkt'); c.appendChild(icon(programmIcon(it.icon))); c.appendChild(el('span',null,it.text)); r.appendChild(c); });
   const fz = el('div','ty-fusszeile'); u.appendChild(fz);
   fz.appendChild(el('span',null, d.hinweis || (d.karte_zusatz || '')));
   fz.appendChild(el('span','web', d.web || 'fsverlangenbruck.de'));
@@ -492,11 +503,10 @@ async function start(){
   // Erst die Schriften laden, sonst wird mit Ersatzschrift gemessen
   try { await Promise.all(['800 100px "Barlow Condensed"','700 40px "Barlow Condensed"','500 20px Barlow','600 20px Barlow','700 20px Barlow'].map(f=>document.fonts.load(f))); } catch(e) {}
   const d = DATA, fmt = FORMAT === 'quadrat' ? 'quadrat' : 'a4';
-  const a = ANLAESSE[d.anlass] || ANLAESSE.allgemein;
   const root = document.getElementById('flyer');
   const stil = STIL || d.stil || 'website';
-  if (stil === 'vereinszeitung') renderVZ(root, d, a, fmt);
-  else if (stil === 'typo') renderTypo(root, d, a, fmt);
+  if (stil === 'vereinszeitung') renderVZ(root, d, fmt);
+  else if (stil === 'typo') renderTypo(root, d, fmt);
   else { if (stil !== 'website') WARNUNGEN.push('Unbekannter Stil „'+stil+'“, verwende „website“'); render(); pruefeWebsite(); }
   window.FLYER_WARNUNGEN = WARNUNGEN;
 }
