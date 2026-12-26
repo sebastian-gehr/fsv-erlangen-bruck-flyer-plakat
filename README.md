@@ -14,7 +14,7 @@ Der Skill legt nur den Stil des Vereins fest, keine Themen: Soll ein Plakat weih
 | `vereinszeitung` | wie die Vereinszeitung: blaue Schrägbänder, Wappen vor der Brucker Kirche |
 | `typo` | Plakat ganz in Blau, Titel und Datum riesig, Laufband mit den Highlights |
 
-Dazu auf Wunsch: Pinselband mit rauer Kante (wie auf den bisherigen Vereinsplakaten), ein eigenes Foto im Kopf, ein Sponsorenlogo und – auf A4/A5 automatisch – ein QR-Code zur Website. Das Skript prüft jedes Plakat selbst (nichts abgeschnitten, nichts überlappend, keine großen Leerflächen, Schrift groß genug für den Druck) und meldet Probleme, bevor ein Entwurf herausgeht.
+Dazu auf Wunsch: ein eigenes Foto im Kopf, ein Sponsorenlogo und – auf A4/A5 automatisch – ein QR-Code zur Website. Das Skript prüft jedes Plakat selbst (nichts abgeschnitten, nichts überlappend, keine großen Leerflächen, Schrift groß genug für den Druck) und meldet Probleme, bevor ein Entwurf herausgeht.
 
 ## Installation
 

@@ -34,7 +34,7 @@ Abgeleitet aus Website, Vereinszeitung und bisherigen Plakaten (z. B. Brucker Ca
 - Kräftig und kompakt: Barlow Condensed (Titel, Datum, Bänder) und Barlow (Text). Titel groß, gern in Großbuchstaben; höchstens zwei Schriften.
 
 **Gestaltungselemente**
-- Schräg abgeschnittene Bänder (Vereinszeitung) oder Bänder mit rauer Pinselkante (Plakate) in Navy, Blau oder Hellblau hinter Überschriften und Kernaussagen. In Weg A schaltet `"pinsel": true` das Pinselband ein (Eyebrow bzw. Laufband).
+- Schräg abgeschnittene Bänder (Vereinszeitung) in Navy, Blau oder Hellblau hinter Überschriften und Kernaussagen. **Keine Pinsel-, Grunge- oder Kreidekanten**: Sie kommen im Vereinsdesign (Website, Vereinszeitung) nicht vor und wirken wie ein beliebiges KI-Plakat.
 - Datum groß, mit Kalender-Symbol; Uhrzeit und Ort direkt darunter.
 - Informationen als kurze Punkte mit einfachen Linien-Symbolen (weiß auf dunklem, blau auf hellem Grund), in einer Reihe oder Liste – nie als Fließtext.
 - Kontakt und Web unten, gern als schmale Navy-Pillen (`tennis@fsverlangenbruck.de`, `fsverlangenbruck.de/…`). Auf Druckplakaten (A4/A5) ein QR-Code zur Web-Adresse; Hashtags wie `#FSVErlangenBruck` nur für Social Media.
@@ -60,7 +60,7 @@ Der Skill gibt **keine** Motive, Farben oder Symbole je Anlass vor. Die ausführ
 ## Weg A – Vorlage rendern
 
 1. **Eckdaten klären.** Stil: ohne Wunsch immer `website` (siehe „Stile“). Pflicht: Titel, Datum, Uhrzeit, Ort (fehlen Uhrzeit oder Ort, nachfragen; steht beides noch nicht fest, auf Wunsch ohne sie rendern, die Vorlage lässt die Zeilen dann weg). Optional: Zeile über dem Titel (`eyebrow`, z. B. „Tennisabteilung“), Programmpunkte, ein Hinweis (z. B. „Eintritt frei“, „Anmeldung bis …“), ein Sponsor mit Logo. Fehlt eine Pflichtangabe, kurz nachfragen.
-2. **Daten-JSON schreiben** (Schema unten; ohne Termin das Layout „Aufruf“). Texte kurz halten: Titel 1–2 Wörter (lange Wörter mit Bindestrich auf zwei Zeilen trennen, z. B. `["Vereinsmeister-", "schaften"]`), Programmpunkte höchstens 4 Wörter, Aufruf-Punkte höchstens 12 Wörter. Vor dem Rendern auf Dopplungen prüfen (siehe „Jede Information genau einmal“). Bei Turnieren, Aufrufen und Festen mit Plakatcharakter `"pinsel": true` setzen; liefert der Nutzer ein passendes Foto, `foto` setzen.
+2. **Daten-JSON schreiben** (Schema unten; ohne Termin das Layout „Aufruf“). Texte kurz halten: Titel 1–2 Wörter (lange Wörter mit Bindestrich auf zwei Zeilen trennen, z. B. `["Vereinsmeister-", "schaften"]`), Programmpunkte höchstens 4 Wörter, Aufruf-Punkte höchstens 12 Wörter. Vor dem Rendern auf Dopplungen prüfen (siehe „Jede Information genau einmal“). Liefert der Nutzer ein passendes Foto, `foto` setzen.
 3. **Dateien des Skills nutzen, nicht nachbauen:** `vorlage/flyer.html` (Layout, Farben, Symbole), `assets/fsv-wappen.svg` (Wappen), `scripts/render.mjs` (Rendern). Nichts davon ändern.
 4. **Rendern:** `node <skill-ordner>/scripts/render.mjs daten.json ausgabe` – optional `--stil=vereinszeitung|typo` und `--formate=a4,a5,quadrat` (Standard: Stil aus `stil` im JSON bzw. `website`, alle drei Formate). Ergebnis: `<dateiname>[-stil]-a4.pdf/.png`, `-a5.pdf/.png`, `-quadrat.png`.
    - Fehlt Playwright oder das Paket `qrcode`: `npm i` im Skill-Ordner bzw. `npm i playwright qrcode && npx playwright install chromium` versuchen. Geht `qrcode` nicht zu installieren, entstehen die Plakate ohne QR-Code (im Ergebnis erwähnen).
@@ -109,7 +109,6 @@ Zusätzlich als Deko geeignet: `stern`, `konfetti`, `sonne`, `ball`, `tennis`, `
   "deko": null,
   "akzent": null,
   "sponsor": null,
-  "pinsel": false,
   "foto": null,
   "qr": null,
   "einladung": "lädt ein",
@@ -124,7 +123,6 @@ Zusätzlich als Deko geeignet: `stern`, `konfetti`, `sonne`, `ball`, `tennis`, `
 - `sponsor` (optional): `{ "name": "Cantine", "text": "Unser Premium-Jugendsponsor", "logo": "cantine.jpg" }` – `logo` ist der Pfad zur Logodatei (PNG, JPG, SVG, WebP), relativ zur Daten-Datei; nur die Originaldatei des Sponsors verwenden. Erscheint als weiße Karte oben rechts (`website`, `typo`) bzw. als Zeile über dem Fußband (`vereinszeitung`). Bei `website` entfallen Deko-Symbole, die die Karte berühren.
 - Mehrtägig (`datum_bis`): Das Kalenderblatt zeigt z. B. „12–13“ und „Sa – So“.
 - `laufband` (nur Stil `typo`): kurze Stichworte, z. B. `["NLZ-Turnier", "U11", "Jahrgang 2016"]`; ohne Angabe die Teile der `eyebrow` (getrennt an „·“), ohne Eyebrow die Programmpunkte. Es erscheinen nur ganze Stichworte; passt nicht alles, entfallen die letzten (Warnung). Zeigt das Laufband die Eyebrow, steht sie nicht noch einmal im weißen Feld. Keine Programmpunkte ins Laufband, die unten schon stehen.
-- `pinsel` (optional, `true`): Eyebrow als hellblaues Band mit rauer Pinselkante (`website`, Aufruf), Laufband mit Pinselkante (`typo`).
 - `foto` (optional): `{ "datei": "anlage.jpg", "position": "center 30%", "ki": false }` oder nur der Dateiname – Foto im Navy-Kopf (`website`, Aufruf), Pfad relativ zur Daten-Datei. Nur Fotos vom Nutzer, keine fremden Bilder aus dem Netz. `"ki": true` druckt den KI-Hinweis (Fußleiste bzw. unter dem Inhalt).
 - `qr` (optional): Der QR-Code auf A4/A5 führt standardmäßig zu `kontakt.web` bzw. `web` (ohne `https://` angeben genügt). Eigenes Ziel als Text (`"https://…"`, `"mailto:…"`), `false` schaltet ihn ab. Platz: in der Terminkarte (`website`), unten rechts (`typo`), neben dem Sponsor (`vereinszeitung`, entfällt ohne Platz), im Kopf (Aufruf). Im Quadrat nie.
 - A4/A5: höchstens 8 Programmpunkte. Quadrat: höchstens 6 (`programm_quadrat`, sonst die ersten 6 aus `programm`); `hinweis` erscheint nur auf A4/A5.
@@ -169,7 +167,7 @@ Für Plakate ohne Veranstaltungstermin, z. B. „Mannschaft sucht Verstärkung�
 Für Werkzeuge mit Bilderzeugung (z. B. ChatGPT), wenn ein Plakat mit Bildwelt gewünscht ist:
 
 - Wappen als Datei (`assets/fsv-wappen.svg` bzw. PNG daraus) mitgeben und unverändert oben links einsetzen; die Bild-KI soll es nicht nachzeichnen. Falls doch: Schild, Schrift und Farben gegen das Original prüfen.
-- Aufbau und Farben wie unter „FSV-Stil“: dunkler Navy-/Blau-Grund oder Foto, Überschriften auf Pinsel- oder Schrägbändern, weiße Großbuchstaben, Infopunkte mit weißen Linien-Symbolen, Kontakt unten.
+- Aufbau und Farben wie unter „FSV-Stil“: dunkler Navy-/Blau-Grund oder Foto, Überschriften auf schräg abgeschnittenen Bändern (keine Pinselkanten), weiße Großbuchstaben, Infopunkte mit weißen Linien-Symbolen, Kontakt unten.
 - Bildwelt: echter Vereinssport und Gemeinschaft passend zur Abteilung (Fußballplatz, Tennisanlage, Halle, Vereinsheim); Trikots in FSV-Blau mit weißer Aufschrift „FSV Erlangen-Bruck“. Stimmung (Abendlicht, Flutlicht, Schnee …) nur nach Anfrage.
 - Alle Texte nach dem Erzeugen Buchstabe für Buchstabe prüfen (Bild-KIs verschreiben sich); Fehler korrigieren oder neu erzeugen.
 - Bei fotorealistischen KI-Bildern unten klein: „Hinweis: KI-generiert, Bild dient nur zur Veranschaulichung.“

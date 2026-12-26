@@ -346,14 +346,6 @@ body{font-family:'Barlow',Arial,sans-serif;color:var(--text);-webkit-print-color
 .vz-raster > :last-child:nth-child(odd),
 .ty-raster > :last-child:nth-child(odd){grid-column:1 / -1}
 
-/* ---------- Pinselband (optional, "pinsel": true) – raue Kante wie auf den Vereinsplakaten ---------- */
-.pinsel{-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.eyebrow.pinsel,.au-eyebrow.pinsel{align-self:flex-start;background:var(--eyebrow);color:var(--navy);width:max-content}
-.f-a4 .eyebrow.pinsel{padding:9px 24px 8px 18px;margin-left:-12px}
-.f-quadrat .eyebrow.pinsel{padding:10px 26px 9px 20px;margin-left:-14px}
-.au.f-a4 .au-eyebrow.pinsel{padding:9px 24px 8px 18px;margin-left:-12px}
-.au.f-quadrat .au-eyebrow.pinsel{padding:10px 26px 9px 20px;margin-left:-14px}
-
 /* ---------- Foto im Kopf (optional, "foto") ---------- */
 .mit-foto{background-size:cover;background-repeat:no-repeat}
 
@@ -503,7 +495,7 @@ function render(){
 
   const tb = el('div','titelblock');
   let eb = null;
-  if (d.eyebrow){ eb = el('div','eyebrow' + (d.pinsel ? ' pinsel' : ''), d.eyebrow); tb.appendChild(eb); }
+  if (d.eyebrow){ eb = el('div','eyebrow', d.eyebrow); tb.appendChild(eb); }
   const h1 = el('h1','titel'); const zeilen = titelZeilen(d);
   zeilen.forEach((z,i)=>{ if(i) h1.appendChild(document.createElement('br')); h1.appendChild(document.createTextNode(z)); });
   if (zeilen.length > 2 || Math.max(...zeilen.map(z=>z.length)) > 11) h1.classList.add('lang');
@@ -552,7 +544,6 @@ function render(){
   page.appendChild(f);
 
   const sb = sponsorBox(d); if (sb) page.appendChild(sb);
-  if (eb && d.pinsel) pinselAnwenden(eb, 7);
 
   // Datum in der Terminkarte möglichst einzeilig
   const dz = t.querySelector('.datum'); dz.style.whiteSpace = 'nowrap';
@@ -592,22 +583,6 @@ function sponsorBox(d){
   return b;
 }
 const WARNUNGEN = [];
-// ---------- Pinselband: raue, ausgefranste Kante als Maske (wie auf den Vereinsplakaten) ----------
-function pinselAnwenden(e, seed){
-  const w = e.offsetWidth, h = e.offsetHeight; if (!w || !h) return;
-  let x = (seed || 1) * 7919;
-  const zufall = () => { x = (x * 9301 + 49297) % 233280; return x / 233280; };
-  const rau = Math.max(3, h*0.1), kante = Math.max(8, h*0.32);
-  const pts = [];
-  for (let px = kante*0.5; px <= w - kante*0.5; px += 9) pts.push([px, zufall()*rau]);          // oben
-  for (let py = 0; py <= h; py += 3) pts.push([w - zufall()*kante, py]);                         // rechts ausgefranst
-  for (let px = w - kante*0.5; px >= kante*0.5; px -= 9) pts.push([px, h - zufall()*rau]);      // unten
-  for (let py = h; py >= 0; py -= 3) pts.push([zufall()*kante*0.5, py]);                         // links
-  const pfad = 'M' + pts.map(([a,b])=>a.toFixed(1)+' '+b.toFixed(1)).join('L') + 'Z';
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${pfad}"/></svg>`;
-  const url = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
-  e.style.webkitMaskImage = url; e.style.maskImage = url;
-}
 // ---------- Foto im Kopf (nur Fotos vom Nutzer; Navy-Verlauf hält den weißen Text lesbar) ----------
 function fotoKopf(e, d){
   const f = d.foto; if (!f) return false;
@@ -804,7 +779,7 @@ function renderTypo(root, d, fmt){
   if (d.zeit) n.appendChild(el('span','c', d.zeit));
   n.appendChild(el('span','j', String(dk.jahr)));
 
-  const band = el('div','ty-band' + (d.pinsel ? ' pinsel' : '')); page.appendChild(band);
+  const band = el('div','ty-band'); page.appendChild(band);
   // Laufband: eigene Stichworte, sonst die Eyebrow („NLZ-Turnier · U11 …“), sonst die Programmpunkte
   const ausEyebrow = !d.laufband && d.eyebrow;
   const worte = d.laufband || (ausEyebrow ? d.eyebrow.split(/\s*[·|]\s*/).filter(Boolean) : d.programm.map(p=>p.text));
@@ -835,7 +810,6 @@ function renderTypo(root, d, fmt){
   const rp = r.getBoundingClientRect(), fr = fz.getBoundingClientRect();
   if (rp.bottom > fr.top - 4) WARNUNGEN.push('Programm zu lang (Punkte kürzen oder weglassen)');
   bandEinpassen(band, page);
-  if (d.pinsel) pinselAnwenden(band, 11);
   // Freie Fläche im weißen Feld nutzen
   aufblasen(r, () => fz.getBoundingClientRect().top - r.getBoundingClientRect().bottom - 28, 1.35);
   const skT = page.getBoundingClientRect().width / page.offsetWidth;
@@ -857,7 +831,7 @@ function renderAufruf(root, d, fmt){
   const dk = dekoSymbol(d);
   if (dk && !sb){ const i = icon(dk,{stroke:'1.4'}); i.classList.add('deko-gross'); kopf.appendChild(i); }
   let eb = null;
-  if (d.eyebrow){ eb = el('div','au-eyebrow' + (d.pinsel ? ' pinsel' : ''), d.eyebrow); kopf.appendChild(eb); }
+  if (d.eyebrow){ eb = el('div','au-eyebrow', d.eyebrow); kopf.appendChild(eb); }
   const h1 = el('h1','au-titel'); kopf.appendChild(h1);
   titelZeilen(d).forEach((z,i)=>{ if(i) h1.appendChild(document.createElement('br')); h1.appendChild(document.createTextNode(z)); });
   if (d.untertitel) kopf.appendChild(el('div','au-unter', d.untertitel));
@@ -890,7 +864,6 @@ function renderAufruf(root, d, fmt){
   f.appendChild(el('span',null,'FSV Erlangen-Bruck e.V. · seit 1916'));
   const webFuss = d.web || 'fsverlangenbruck.de';
   f.appendChild(el('span','web', ko.web && ko.web.replace(/\/$/,'') === webFuss.replace(/\/$/,'') ? '' : webFuss));
-  if (eb && d.pinsel) pinselAnwenden(eb, 5);
 
   const breite = kopf.clientWidth - 2*parseFloat(getComputedStyle(kopf).paddingLeft) - (dk && !sb ? 130 : 0);
   if (!einpassen(h1, breite, 56)) WARNUNGEN.push('Titel zu lang');
